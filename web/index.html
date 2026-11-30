@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713">
+  <meta name="description" content="Replay a Texas Hold'em hand, explore your equity, and measure the parallel computation behind it.">
+  <title>PokerDaddy — Hand analyzer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="PokerDaddy home"><span class="brand-symbol" aria-hidden="true">♠</span>PokerDaddy<span class="brand-label">HAND ANALYZER</span></a>
+      <div class="header-actions"><button id="example-button" class="quiet-button">Load example</button><button id="new-button" class="outline-button">New hand</button></div>
+    </header>
+
+    <main>
+      <div class="page-heading"><div><p class="eyebrow">TEXAS HOLD’EM</p><h1>Hand review</h1><p class="page-description">Your cards, from preflop to river.</p></div><span id="example-label" class="example-label">Example hand</span></div>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+      <div class="workspace">
+        <section class="hand-panel" aria-label="Your poker hand">
+          <div class="street-toolbar">
+            <div class="street-tabs" role="group" aria-label="Select street">
+              <button data-street="0" class="street-button active" aria-pressed="true">Preflop</button>
+              <button data-street="1" class="street-button" aria-pressed="false">Flop</button>
+              <button data-street="2" class="street-button" aria-pressed="false">Turn</button>
+              <button data-street="3" class="street-button" aria-pressed="false">River</button>
+            </div>
+            <span id="street-caption" class="secondary-text">No community cards yet</span>
+          </div>
+
+          <div class="poker-table">
+            <div class="table-topline"><span>THE TABLE</span><label class="opponent-control"><span>Opponents</span><select id="opponent-count" aria-label="Number of opponents"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label></div>
+            <div id="opponent-seats" class="opponent-seats" aria-label="Opponent seats"></div>
+            <div class="board-area">
+              <p class="table-label">COMMUNITY CARDS</p>
+              <div id="board-cards" class="card-row board-cards"></div>
+              <div class="board-footer"><span id="board-message">The board is still open.</span><button id="next-street" class="text-button">Reveal flop</button></div>
+            </div>
+            <div class="hero-area"><div id="hero-cards" class="card-row hero-cards"></div><div><p class="table-label">YOUR HAND</p><p id="made-hand" class="made-hand">Ace–queen suited</p></div></div>
+          </div>
+          <p class="table-help">Select a card to edit it. Select an opponent to fold or restore them.</p>
+
+          <section class="history-section" aria-labelledby="history-title"><div class="section-heading"><h2 id="history-title">Hand history</h2><span class="secondary-text">Select a moment to revisit it</span></div><div id="history-list" class="history-list"><p class="empty-history">Your estimates will appear here.</p></div></section>
+        </section>
+
+        <aside class="results-column" aria-label="Analysis results">
+          <section class="equity-panel">
+            <div class="section-heading"><h2>Your equity</h2><span id="estimate-status" class="estimate-status" role="status">Calculating</span></div>
+            <div class="equity-value"><span id="equity-value">—</span><span id="equity-percent">%</span></div>
+            <p id="equity-description" class="equity-description">Estimated share of the pot</p>
+            <p id="equity-range" class="equity-range">Waiting for an estimate</p>
+            <div id="outcome-bar" class="outcome-bar" aria-hidden="true"><span class="win-segment"></span><span class="tie-segment"></span><span class="loss-segment"></span></div>
+            <div class="outcomes"><div><span class="outcome-label"><i class="win-dot"></i>Win</span><strong id="win-value">—</strong></div><div><span class="outcome-label"><i class="tie-dot"></i>Tie</span><strong id="tie-value">—</strong></div><div><span class="outcome-label"><i class="loss-dot"></i>Lose</span><strong id="loss-value">—</strong></div></div>
+            <p class="model-note">Against uniformly random opponent hands. Ties count toward equity by your share of the split.</p>
+          </section>
+          <section class="price-panel" aria-labelledby="price-title">
+            <div class="section-heading"><h2 id="price-title">The price to call</h2><button id="action-button" class="quiet-button small-button">Record action</button></div>
+            <div class="price-inputs"><label>Pot before call<input id="pot-input" type="number" value="80" min="0" max="1000000000000" step="any" inputmode="decimal"></label><label>Amount to call<input id="call-input" type="number" value="20" min="0" max="1000000000000" step="any" inputmode="decimal"></label></div>
+            <div class="price-row"><span>Break-even equity</span><strong id="threshold-value">20.0%</strong></div>
+            <div class="price-row ev-row"><span>Expected value of calling</span><strong id="ev-value">—</strong></div>
+            <p id="call-verdict" class="call-verdict">Waiting for an estimate.</p>
+            <p class="model-note">One pot, no fees, and no further betting after your call. The pot includes bets already in front of you.</p>
+          </section>
+        </aside>
+      </div>
+
+      <details class="performance-panel" id="performance-panel">
+        <summary><span><span class="performance-icon" aria-hidden="true">≋</span>Behind the estimate</span><span class="performance-summary"><span id="performance-summary">C++ · OpenMP</span><span class="disclosure-icon" aria-hidden="true">+</span></span></summary>
+        <div class="performance-content">
+          <div class="performance-controls">
+            <label>Trials<select id="trials-input"><option value="50000">50,000 · Quick</option><option value="200000" selected>200,000 · Standard</option><option value="500000">500,000 · Detailed</option><option value="1000000">1,000,000 · Extended</option></select></label>
+            <label>Execution<select id="mode-input"><option value="static">Parallel · Static</option><option value="dynamic">Parallel · Dynamic</option><option value="serial">Serial reference</option></select></label>
+            <label>Workers<select id="workers-input"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+            <label>Random seed<input id="seed-input" type="text" inputmode="numeric" value="2026" maxlength="20"></label>
+            <label id="chunk-field" hidden>Dynamic chunk<input id="chunk-input" type="number" min="1" max="1000000" value="1024"></label>
+          </div>
+          <div class="performance-grid">
+            <div><div class="section-heading"><h2>Work distribution</h2><span id="trial-total" class="secondary-text">— trials</span></div><div id="worker-bars" class="worker-bars"></div><p class="model-note">Loop time includes deal generation, evaluation, and scheduling. Wait measures the final worker barrier.</p></div>
+            <div><div class="section-heading"><h2>Compare execution</h2><button id="compare-button" class="outline-button small-button">Run comparison</button></div><div id="comparison-results" class="comparison-results"><p class="comparison-placeholder">Run serial, static, and dynamic execution on this exact hand. Three measurements per design, with matching deals.</p></div><p class="model-note">Compute timings include engine setup, coordination, and merging. Browser, process startup, and HTTP time are excluded.</p></div>
+          </div>
+        </div>
+      </details>
+      <footer class="app-footer"><span>PokerDaddy · v0.1</span><span>Monte Carlo estimates · Local computation</span></footer>
+    </main>
+  </div>
+
+  <dialog id="card-picker" aria-labelledby="picker-title">
+    <div class="picker-heading"><div><p class="eyebrow">CHOOSE A CARD</p><h2 id="picker-title">Your first card</h2></div><button id="close-picker" class="icon-button" aria-label="Close card picker">×</button></div>
+    <p class="picker-hint">Cards already on the table are unavailable.</p>
+    <div id="deck-grid" class="deck-grid"></div>
+    <div class="picker-footer"><span>♣ Clubs &nbsp; ♦ Diamonds &nbsp; ♥ Hearts &nbsp; ♠ Spades</span><button id="clear-card" class="quiet-button">Clear card</button></div>
+  </dialog>
+  <dialog id="action-dialog" class="action-dialog" aria-labelledby="action-title">
+    <form id="action-form">
+      <div class="picker-heading"><div><p class="eyebrow">HAND HISTORY</p><h2 id="action-title">Record an action</h2></div><button id="close-action" type="button" class="icon-button" aria-label="Close action dialog">×</button></div>
+      <div class="action-fields"><label>Player<select id="action-player"></select></label><label>Action<select id="action-type"><option value="bet">Bet</option><option value="raise">Raise</option><option value="call">Call</option></select></label><label>Chips added to pot<input id="action-chips" type="number" min="0" max="1000000000000" step="any" value="20" required></label><label>Your amount to call after this<input id="action-call" type="number" min="0" max="1000000000000" step="any" value="20" required></label></div>
+      <p class="model-note">Enter the new chips contributed by this action. For a raise, enter the extra contribution, not the total bet. Opponent hands stay uniformly random.</p>
+      <div class="action-footer"><button class="outline-button" type="submit">Save action</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

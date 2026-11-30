@@ -1,0 +1,85 @@
+{
+  "recorded_at_utc": "2026-11-30T16:21:46.229983+00:00",
+  "hardware": {
+    "system": "Windows",
+    "release": "10",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "logical_cpus": 8,
+    "python": "3.13.7",
+    "cpu": {
+      "Name": "Intel(R) Core(TM) i7-6820HQ CPU @ 2.70GHz",
+      "NumberOfCores": 4,
+      "NumberOfLogicalProcessors": 8
+    }
+  },
+  "scenario": {
+    "hero": [
+      "As",
+      "Qs"
+    ],
+    "board": [
+      "Js",
+      "7d",
+      "2s"
+    ],
+    "opponents": 3,
+    "seed": "2026"
+  },
+  "sizes": [
+    100000,
+    1000000
+  ],
+  "workers": [
+    1,
+    2,
+    4
+  ],
+  "repeats": 3,
+  "dynamic_chunk": 1024,
+  "timing_scope": "C++ analyze(): unseen-deck setup, random deals, evaluation, OpenMP coordination, and integer result merge; excludes process startup and HTTP.",
+  "order": "Deterministic shuffle per repetition, seed 2026. One unmeasured warm-up per design/configuration.",
+  "command": [
+    "python",
+    "scripts/benchmark.py",
+    "--sizes",
+    "100000",
+    "1000000",
+    "--workers",
+    "1",
+    "2",
+    "4",
+    "--repeats",
+    "3",
+    "--output",
+    "docs/measurements/initial"
+  ],
+  "git_head_before_run": "74a09affd621a48d733209078a2bcfb9e05d0a32",
+  "working_tree_dirty": true,
+  "engine_build": {
+    "compiler": "15.2.0",
+    "openmp": 201511,
+    "release": true
+  },
+  "all_integer_counts_match": true,
+  "command_paths_normalized": true,
+  "source_sha256": {
+    "CMakeLists.txt": "3eb9033507affa3be7f98690103812b0b82f8fe2e8c6dc3ff2390291195a7833",
+    "include/poker.hpp": "473b5cc085e20478bb3ae5ff5229f25ca6d1d835168609ea137667f17feb5cb2",
+    "src/cards.cpp": "1efa1273d21865a8f2e39b0d73e3307b20ca64d4eaab2234f12c35ca16504b74",
+    "src/evaluator.cpp": "b3700020544455b946a9681a48dce1cb0bcf4f0ffb23fac5c76bb95e93d2876d",
+    "src/main.cpp": "f3ee59708c51031bad9f8d1b6d6444ed7f2930fa10cbab4eeb974b9879fd0daa",
+    "src/parallel.cpp": "b3a0aad36a6897d8a9057f86847466fbf4172c601d6c38ebb252bebca00aafca",
+    "src/serial.cpp": "222229be4cd99fb425c5e8f242c33fd185f340bd3f3a384f5cc8618cd6326d69",
+    "src/simulation.cpp": "4e8e690fb4011f86bb37a8cabbfe38bc3ab8cd101e1b42fdebc634eae7630460"
+  },
+  "provenance_note": "Engine code unchanged since measurement. Header precondition comments added afterward; hashes include those comments.",
+  "build_configuration": {
+    "generator": "Ninja",
+    "type": "Release",
+    "language_standard": "C++17",
+    "release_flags": "-O3 -DNDEBUG",
+    "openmp_flags": "-fopenmp",
+    "core_warnings": "-Wall -Wextra -Wpedantic"
+  }
+}

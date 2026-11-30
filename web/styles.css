@@ -1,0 +1,1025 @@
+:root {
+  color-scheme:dark;
+  --bg:#111713;
+  --panel:#1a211c;
+  --border:#303a32;
+  --text:#edf0e9;
+  --muted:#a3afa4;
+  --accent:#a4d6b3;
+  --felt:#20382b;
+  --red:#bd514f;
+  --line:#354b3c;
+  font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+  font-size:16px}
+
+* {
+  box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text)}
+button,input,select {
+  font:inherit}
+button,a,input,select,summary {
+  -webkit-tap-highlight-color:transparent}
+button,select,summary {
+  cursor:pointer}
+button {
+  color:inherit}
+button:disabled {
+  cursor:default;
+  opacity:.4}
+button,a,input,select,summary {
+  outline-offset:5px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
+  outline:2px solid var(--accent)}
+a {
+  color:inherit;
+  text-decoration:none}
+button {
+  border:0;
+  background:none}
+button:hover {
+  color:var(--accent)}
+[hidden] {
+  display:none!important}
+.app-shell {
+  max-width:1320px;
+  margin:0 auto;
+  padding:0 48px}
+.app-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  min-height:102px;
+  border-bottom:1px solid var(--border)}
+.brand {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  font-size:23px;
+  font-weight:650;
+  letter-spacing:-.7px}
+.brand-symbol {
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:36px;
+  color:var(--accent);
+  font-size:34px}
+.brand-label {
+  margin:4px 0 0 14px;
+  padding-left:22px;
+  border-left:1px solid #465047;
+  color:var(--muted);
+  font-weight:500;
+  font-size:11px;
+  letter-spacing:1.9px}
+.header-actions {
+  display:flex;
+  gap:18px;
+  align-items:center}
+.quiet-button,.outline-button {
+  font-size:14px;
+  font-weight:550;
+  padding:10px 16px;
+  border-radius:6px}
+.quiet-button {
+  color:#c2cbc1}
+.outline-button {
+  border:1px solid #48544a;
+  background:#202a22}
+.outline-button:hover {
+  background:#29372d;
+  border-color:#6b8c74}
+.page-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:39px 0 32px}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--accent);
+  font-weight:600;
+  margin:0 0 12px}
+h1 {
+  font-size:32px;
+  letter-spacing:-1.15px;
+  line-height:1.2;
+  font-weight:550;
+  margin:0 0 9px}
+.page-description {
+  font-size:15px;
+  color:var(--muted);
+  margin:0}
+.example-label {
+  font-size:13px;
+  color:#b7c5b8;
+  border:1px solid #354b3a;
+  border-radius:4px;
+  padding:7px 11px}
+.workspace {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 316px;
+  gap:24px;
+  align-items:start}
+.hand-panel {
+  min-width:0}
+.street-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:20px}
+.street-tabs {
+  display:flex;
+  background:#1d251f;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:4px;
+  gap:3px}
+.street-button {
+  padding:8px 15px;
+  font-size:14px;
+  color:var(--muted);
+  border-radius:4px}
+.street-button.active {
+  background:#3b5040;
+  color:var(--text)}
+.secondary-text {
+  color:var(--muted);
+  font-size:12px}
+.poker-table {
+  background:var(--felt);
+  border:1px solid #435c48;
+  border-radius:28px;
+  min-height:392px;
+  padding:21px 27px 27px;
+  position:relative}
+.table-topline {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#c0cfbf;
+  font-size:11px;
+  letter-spacing:1.7px}
+.opponent-control {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:13px;
+  letter-spacing:0;
+  color:#c9d4c6}
+.opponent-control select {
+  background:#294532;
+  border-color:#4b6350;
+  padding:5px 26px 5px 10px;
+  color:#f0f1e8;
+  min-width:56px}
+.opponent-seats {
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  min-height:65px;
+  margin:9px auto 15px;
+  max-width:100%;
+  flex-wrap:wrap}
+.opponent-seat {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#d2ddcf;
+  font-size:12px;
+  padding:7px 5px}
+.seat-icon {
+  width:29px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border:1px solid #6a7d6a;
+  border-radius:5px;
+  background:#2a4433;
+  color:#a4b5a3;
+  font-size:17px;
+  position:relative}
+.seat-icon::before {
+  content:"";
+  position:absolute;
+  inset:3px;
+  border:1px solid #4d6653;
+  border-radius:2px}
+.opponent-seat.folded {
+  opacity:.45;
+  text-decoration:line-through}
+.opponent-seat.folded .seat-icon {
+  background:#26392c}
+.opponent-seat:hover {
+  color:var(--accent)}
+.board-area {
+  max-width:490px;
+  margin:0 auto}
+.table-label {
+  font-size:10px;
+  letter-spacing:1.75px;
+  font-weight:600;
+  color:#b1c2b1;
+  margin:0 0 12px}
+.board-area>.table-label {
+  text-align:center}
+.card-row {
+  display:flex;
+  justify-content:center;
+  gap:9px}
+.playing-card {
+  background:#f2f0e5;
+  border:1px solid #e5e3d6;
+  border-radius:7px;
+  box-shadow:0 3px 0 #14241b35;
+  color:#26332b;
+  position:relative;
+  width:72px;
+  height:104px;
+  flex-shrink:0;
+  text-align:left;
+  padding:9px 9px 7px;
+  transition:transform .15s,border-color .15s}
+.playing-card:hover {
+  transform:translateY(-3px);
+  color:inherit;
+  border-color:#b1d4b8}
+.playing-card.red {
+  color:var(--red)}
+.card-rank {
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:29px;
+  line-height:.95;
+  display:block;
+  letter-spacing:-2px}
+.card-suit {
+  font-size:24px;
+  line-height:1.1;
+  display:block;
+  margin-top:1px}
+.card-center-suit {
+  position:absolute;
+  bottom:8px;
+  right:10px;
+  font-size:30px;
+  opacity:.85}
+.playing-card.unrevealed {
+  background:#1a3023;
+  border:1px dashed #657f65;
+  color:#829983;
+  box-shadow:none;
+  display:grid;
+  place-items:center;
+  padding:0}
+.playing-card.unrevealed .card-placeholder {
+  font-size:21px;
+  font-weight:300}
+.playing-card.unrevealed.future {
+  opacity:.55}
+.playing-card.unrevealed:not(:disabled):hover {
+  border-color:var(--accent);
+  color:var(--accent)}
+.board-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  max-width:396px;
+  margin:15px auto 0;
+  font-size:12px;
+  color:#afc0ae;
+  min-height:27px}
+.text-button {
+  color:#d7e9d5;
+  padding:6px 0;
+  font-size:13px;
+  font-weight:550;
+  white-space:nowrap}
+.text-button:hover {
+  color:white;
+  text-decoration:underline;
+  text-underline-offset:4px}
+.hero-area {
+  display:flex;
+  gap:19px;
+  justify-content:center;
+  align-items:center;
+  padding-top:24px}
+.hero-cards {
+  gap:7px}
+.hero-cards .playing-card {
+  width:59px;
+  height:83px;
+  padding:7px}
+.hero-cards .card-rank {
+  font-size:25px}
+.hero-cards .card-suit {
+  font-size:18px}
+.hero-cards .card-center-suit {
+  font-size:25px;
+  right:7px;
+  bottom:6px}
+.hero-area .table-label {
+  margin-bottom:7px}
+.made-hand {
+  font-size:14px;
+  color:#e0e8d8;
+  margin:0}
+.table-help {
+  font-size:12px;
+  color:var(--muted);
+  margin:12px 3px 0}
+.results-column {
+  display:flex;
+  flex-direction:column;
+  gap:18px}
+.equity-panel,.price-panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:23px}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px}
+h2 {
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.05px;
+  margin:0}
+.estimate-status {
+  color:var(--muted);
+  font-size:11px}
+.estimate-status.busy {
+  color:var(--accent)}
+.equity-value {
+  display:flex;
+  align-items:baseline;
+  gap:3px;
+  font-variant-numeric:tabular-nums;
+  color:var(--accent);
+  margin-top:17px;
+  line-height:1.1}
+.equity-value>span:first-child {
+  font-size:70px;
+  font-weight:420;
+  letter-spacing:-4px}
+.equity-value>span:last-child {
+  font-size:31px;
+  font-weight:350}
+.equity-description {
+  font-size:14px;
+  margin:8px 0 8px;
+  color:#d4dbce}
+.equity-range {
+  font-size:11px;
+  color:var(--muted);
+  margin:0}
+.outcome-bar {
+  display:flex;
+  height:4px;
+  border-radius:3px;
+  overflow:hidden;
+  margin:23px 0 15px;
+  background:#39483c}
+.outcome-bar span {
+  transition:width .25s}
+.win-segment,.win-dot {
+  background:var(--accent)}
+.tie-segment,.tie-dot {
+  background:#d6bd7e}
+.loss-segment,.loss-dot {
+  background:#68776a}
+.outcomes {
+  display:flex;
+  justify-content:space-between}
+.outcomes>div {
+  display:flex;
+  flex-direction:column;
+  gap:7px}
+.outcomes strong {
+  font-size:15px;
+  font-weight:550;
+  font-variant-numeric:tabular-nums}
+.outcome-label {
+  font-size:11px;
+  color:#b9c3b5;
+  display:flex;
+  align-items:center;
+  gap:5px}
+.outcome-label i {
+  width:5px;
+  height:5px;
+  display:inline-block;
+  border-radius:50%}
+.model-note {
+  font-size:11px;
+  line-height:1.65;
+  color:#9caa9b;
+  margin:20px 0 0}
+.price-inputs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:19px 0}
+label {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:11px;
+  color:#b2bdb0}
+input,select {
+  border:1px solid #425044;
+  border-radius:5px;
+  background:#141c16;
+  color:var(--text);
+  padding:9px 10px;
+  width:100%;
+  min-width:0;
+  line-height:1.3;
+  font-size:14px}
+input:hover,select:hover {
+  border-color:#718875}
+select {
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23b8c5b9' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 9px center;
+  padding-right:28px}
+input[type=number] {
+  appearance:textfield}
+input::-webkit-inner-spin-button {
+  appearance:none}
+.price-row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  margin-top:14px;
+  color:#b3beb0}
+.price-row strong {
+  font-size:14px;
+  font-weight:550;
+  color:var(--text);
+  white-space:nowrap}
+.ev-row {
+  border-top:1px solid var(--border);
+  padding-top:14px}
+.price-row strong.positive {
+  color:var(--accent)}
+.price-row strong.negative {
+  color:#e9ac9f}
+.call-verdict {
+  font-size:12px;
+  color:#b8c9b6;
+  line-height:1.5;
+  margin:13px 0 0}
+.price-panel .model-note {
+  margin-top:15px}
+.history-section {
+  margin-top:29px}
+.history-section .section-heading {
+  padding-bottom:10px}
+.history-list {
+  display:flex;
+  flex-direction:column;
+  gap:0}
+.history-row {
+  display:grid;
+  grid-template-columns:7px 1fr auto;
+  gap:13px;
+  align-items:center;
+  padding:12px 2px;
+  border-bottom:1px solid #28332b;
+  text-align:left;
+  width:100%;
+  font-size:13px}
+.history-row:hover {
+  background:#18231b}
+.history-marker {
+  height:5px;
+  width:5px;
+  background:#607464;
+  border-radius:50%}
+.history-row.latest .history-marker {
+  background:var(--accent)}
+.history-row strong {
+  color:#c6d8c3;
+  font-size:14px;
+  font-weight:500;
+  font-variant-numeric:tabular-nums}
+.history-description {
+  color:#a6b2a4;
+  font-size:11px;
+  margin-left:12px}
+.empty-history {
+  font-size:13px;
+  color:var(--muted);
+  margin:12px 0}
+.performance-panel {
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin-top:30px;
+  background:#161e18}
+.performance-panel summary {
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:19px 23px;
+  font-size:14px;
+  font-weight:550}
+.performance-panel summary::-webkit-details-marker {
+  display:none}
+.performance-panel summary>span {
+  display:flex;
+  align-items:center;
+  gap:11px}
+.performance-icon {
+  color:var(--accent);
+  font-size:22px;
+  line-height:1;
+  transform:rotate(-90deg)}
+.performance-summary {
+  font-size:12px;
+  font-weight:400;
+  color:var(--muted)}
+.disclosure-icon {
+  font-size:20px;
+  width:15px;
+  text-align:center}
+.performance-panel[open] .disclosure-icon {
+  transform:rotate(45deg)}
+.performance-content {
+  padding:3px 23px 24px;
+  border-top:1px solid var(--border)}
+.performance-controls {
+  display:grid;
+  grid-template-columns:1.4fr 1.4fr .7fr 1fr 1fr;
+  gap:16px;
+  margin:22px 0 27px}
+.performance-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px}
+.worker-bars {
+  margin-top:18px;
+  min-height:92px;
+  display:flex;
+  flex-direction:column;
+  gap:12px}
+.worker-row {
+  display:grid;
+  grid-template-columns:55px 1fr 100px;
+  gap:10px;
+  align-items:center;
+  font-size:11px;
+  color:#c4cec0}
+.worker-track {
+  height:6px;
+  background:#2c392e;
+  border-radius:2px;
+  overflow:hidden}
+.worker-fill {
+  height:100%;
+  background:#85ad90;
+  border-radius:2px;
+  min-width:0}
+.worker-detail {
+  text-align:right;
+  font-variant-numeric:tabular-nums}
+.worker-time {
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:2px}
+.small-button {
+  padding:7px 10px;
+  font-size:12px}
+.comparison-placeholder {
+  font-size:13px;
+  line-height:1.7;
+  color:#a2b09e;
+  margin:19px 0}
+.comparison-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  margin-top:15px;
+  font-variant-numeric:tabular-nums}
+.comparison-table th {
+  text-align:right;
+  font-size:10px;
+  font-weight:500;
+  color:#99aa97;
+  padding-bottom:8px}
+.comparison-table th:first-child,.comparison-table td:first-child {
+  text-align:left}
+.comparison-table td {
+  text-align:right;
+  padding:8px 0;
+  border-top:1px solid #2c382e}
+.comparison-table td:last-child {
+  color:var(--accent)}
+.comparison-success {
+  font-size:11px;
+  color:#b4c7b0;
+  margin:12px 0 0}
+.app-footer {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:#81917f;
+  font-size:11px;
+  padding:28px 1px 32px}
+.error-banner {
+  border:1px solid #8c5c49;
+  background:#33271f;
+  color:#f0c5ae;
+  padding:13px 16px;
+  margin:0 0 20px;
+  border-radius:6px;
+  font-size:14px;
+  line-height:1.6}
+.stale .equity-value {
+  opacity:.45}
+dialog {
+  color:var(--text);
+  background:#1a241d;
+  border:1px solid #4f6554;
+  border-radius:12px;
+  padding:26px;
+  width:min(760px,calc(100vw - 28px));
+  max-height:90dvh;
+  box-shadow:0 24px 80px #0008}
+dialog::backdrop {
+  background:#080d0acd;
+  backdrop-filter:blur(4px)}
+.picker-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center}
+.picker-heading h2 {
+  font-size:23px;
+  font-weight:500;
+  letter-spacing:-.6px}
+.picker-heading .eyebrow {
+  margin-bottom:7px}
+.icon-button {
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  color:#b9c9b7}
+.picker-hint {
+  color:#a8b7a5;
+  font-size:13px;
+  margin:17px 0 22px}
+.deck-grid {
+  display:grid;
+  grid-template-columns:repeat(13,minmax(0,1fr));
+  gap:7px}
+.deck-card {
+  border:1px solid #5b705d;
+  border-radius:4px;
+  background:#eff0e6;
+  color:#243b2c;
+  min-height:57px;
+  padding:6px 0;
+  font-family:Georgia,serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1px;
+  font-size:19px;
+  line-height:1.1}
+.deck-card.red {
+  color:var(--red)}
+.deck-card:hover {
+  background:#c2e4c9;
+  color:#193521}
+.deck-card:disabled {
+  background:#27372b;
+  border-color:#3d5141;
+  color:#6a7d6c;
+  opacity:.55}
+.deck-card.selected {
+  background:#a4d6b3;
+  border-color:#a4d6b3}
+.deck-card>span:last-child {
+  font-size:17px}
+.picker-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-top:20px;
+  font-size:11px;
+  color:#9cad99}
+.picker-footer .quiet-button {
+  font-size:12px;
+  padding-right:0}
+
+@media(min-width:1400px) {
+  .app-shell {
+  max-width:1320px}
+.poker-table {
+  min-height:420px}
+.board-area {
+  padding-top:10px}
+.hero-area {
+  padding-top:31px}
+.playing-card {
+  width:78px;
+  height:112px}
+.opponent-seats {
+  margin-bottom:20px}
+}
+
+@media(max-width:1100px) {
+  .app-shell {
+  padding:0 30px}
+.workspace {
+  grid-template-columns:minmax(0,1fr) 292px;
+  gap:20px}
+.poker-table {
+  padding:20px}
+.brand-label {
+  display:none}
+.street-caption {
+  display:none}
+.street-toolbar>.secondary-text {
+  display:none}
+.street-button {
+  padding:8px 12px}
+.playing-card {
+  width:61px;
+  height:91px}
+.card-rank {
+  font-size:25px}
+.card-center-suit {
+  font-size:26px}
+.opponent-seats {
+  gap:5px}
+.opponent-seat {
+  font-size:10px;
+  gap:5px}
+.equity-panel,.price-panel {
+  padding:20px}
+.equity-value>span:first-child {
+  font-size:64px}
+.hero-area {
+  padding-top:28px}
+.performance-controls {
+  grid-template-columns:1.3fr 1.3fr .7fr 1fr}
+.performance-grid {
+  gap:25px}
+}
+
+@media(max-width:800px) {
+  .app-shell {
+  padding:0 23px}
+.app-header {
+  min-height:82px}
+.workspace {
+  grid-template-columns:1fr}
+.page-heading {
+  padding:30px 0 25px}
+h1 {
+  font-size:29px}
+.results-column {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px}
+.hand-panel {
+  display:contents}
+.street-toolbar {
+  grid-column:1}
+.poker-table {
+  grid-column:1;
+  grid-row:2;
+  margin-top:-17px;
+  min-height:390px;
+  padding:22px 30px}
+.table-help {
+  grid-row:3;
+  margin-top:-8px}
+.history-section {
+  grid-row:5;
+  margin-top:4px}
+.results-column {
+  grid-row:4}
+.board-area {
+  padding-top:3px}
+.board-footer {
+  max-width:404px}
+.playing-card {
+  width:72px;
+  height:103px}
+.card-rank {
+  font-size:28px}
+.hero-area {
+  padding-top:25px}
+.performance-panel {
+  margin-top:25px}
+.performance-controls {
+  grid-template-columns:1fr 1fr}
+.performance-grid {
+  grid-template-columns:1fr;
+  gap:30px}
+.equity-value>span:first-child {
+  font-size:64px}
+.brand {
+  font-size:21px}
+.header-actions {
+  gap:3px}
+.header-actions button {
+  font-size:12px;
+  padding:9px 11px}
+.example-label {
+  font-size:11px;
+  padding:6px 9px}
+.opponent-seats {
+  gap:11px}
+.opponent-seat {
+  font-size:12px}
+.history-list {
+  max-height:230px;
+  overflow:auto}
+}
+
+@media(max-width:480px) {
+  .app-shell {
+  padding:0 16px}
+.app-header {
+  gap:5px}
+.brand {
+  gap:5px;
+  font-size:19px}
+.brand-symbol {
+  width:26px;
+  font-size:29px}
+.header-actions button {
+  font-size:11px;
+  padding:8px 9px}
+.page-heading {
+  align-items:start;
+  gap:12px}
+h1 {
+  font-size:26px;
+  max-width:250px}
+.page-description {
+  font-size:13px;
+  line-height:1.5}
+.example-label {
+  display:none}
+.street-toolbar {
+  margin-bottom:15px}
+.street-button {
+  padding:8px 12px}
+.poker-table {
+  border-radius:20px;
+  padding:17px 15px 22px;
+  min-height:363px}
+.table-topline {
+  font-size:10px}
+.opponent-control {
+  font-size:11px;
+  gap:7px}
+.opponent-seats {
+  gap:6px;
+  margin-bottom:18px}
+.opponent-seat {
+  font-size:10px;
+  gap:5px}
+.seat-icon {
+  width:24px;
+  height:29px;
+  font-size:14px}
+.playing-card {
+  width:calc((100vw - 100px)/5);
+  max-width:63px;
+  height:88px;
+  padding:8px 6px}
+.card-row {
+  gap:6px}
+.card-rank {
+  font-size:25px}
+.card-suit {
+  font-size:19px}
+.card-center-suit {
+  font-size:26px;
+  right:6px;
+  bottom:6px}
+.table-label {
+  font-size:9px}
+.board-footer {
+  font-size:10px;
+  margin-top:11px}
+.text-button {
+  font-size:11px}
+.hero-area {
+  padding-top:23px}
+.hero-cards .playing-card {
+  height:75px;
+  width:53px}
+.made-hand {
+  font-size:13px}
+.results-column {
+  grid-template-columns:1fr}
+.equity-panel,.price-panel {
+  padding:21px}
+.equity-value>span:first-child {
+  font-size:76px}
+.equity-panel .model-note {
+  max-width:280px}
+.outcomes {
+  justify-content:start;
+  gap:52px}
+.section-heading .secondary-text {
+  font-size:10px}
+.history-description {
+  display:block;
+  margin:3px 0 0}
+.performance-panel summary {
+  padding:17px 16px;
+  font-size:13px;
+  gap:10px}
+.performance-summary {
+  font-size:10px}
+.performance-content {
+  padding:0 16px 21px}
+.performance-controls {
+  gap:14px}
+.worker-row {
+  grid-template-columns:50px 1fr 95px}
+.app-footer {
+  font-size:10px;
+  line-height:1.6;
+  gap:15px}
+.app-footer span:last-child {
+  text-align:right}
+dialog {
+  padding:20px 15px}
+.deck-grid {
+  gap:4px}
+.deck-card {
+  min-height:48px;
+  font-size:16px}
+.deck-card>span:last-child {
+  font-size:15px}
+.picker-hint {
+  font-size:12px}
+.picker-footer {
+  font-size:9px}
+.picker-footer .quiet-button {
+  font-size:11px;
+  white-space:nowrap}
+.picker-heading h2 {
+  font-size:20px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+  transition:none!important;
+  animation:none!important}
+}
+
+
+/* Readable labels and secondary text, including the narrow phone layout. */
+.brand-label, .eyebrow, .table-label { font-size: 12px; }
+.page-description { font-size: 16px; }
+.opponent-control { flex-direction: row; font-size: 14px; }
+.opponent-seat { font-size: 13px; }
+.board-footer, .text-button, .table-help, .outcome-label, label, .price-row,
+.history-row, .picker-hint, .comparison-table { font-size: 14px; }
+.estimate-status, .equity-range, .model-note, .history-description, .comparison-success,
+.comparison-table th, .app-footer, .picker-footer, .worker-time { font-size: 12px; }
+.worker-row { font-size: 13px; grid-template-columns: 64px 1fr 110px; }
+.action-dialog { max-width: 460px; }
+.action-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 25px; }
+.action-footer { display: flex; justify-content: flex-end; margin-top: 22px; }
+@media (max-width: 480px) {
+  .deck-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .deck-card { min-height: 46px; font-size: 19px; }
+}
+@media (max-width: 380px) {
+  .deck-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .opponent-seat { font-size: 12px; }
+  .board-footer, .text-button, .table-help { font-size: 12px; }
+  .table-label { font-size: 11px; }
+  .worker-row { grid-template-columns: 60px 1fr 105px; font-size: 12px; }
+  .page-description { font-size: 14px; }
+  .app-footer, .picker-footer { font-size: 11px; }
+}
