@@ -43,3 +43,17 @@ Equity is derived after integer aggregation and must match exactly within one co
 The Python suite starts a real HTTP server on an available loopback port and invokes the compiled engine. It verifies static/serial count agreement, actual comparison runs, split-pot equity, invalid input, CLI errors, and the **80-chip pot / 20-chip call** threshold of **0.2**.
 
 Browser QA checks the example streets, folds/restoration, custom card entry, duplicate prevention, bet/raise/call recording, history restoration, execution controls, and real comparisons. Desktop and phone layouts are checked for overflow, clipped controls, JavaScript errors, and stale results.
+
+## Calculation and analytics checks
+
+With optional Node.js 18 or newer:
+
+~~~sh
+node --test tests/analytics.test.cjs
+~~~
+
+These tests use known combination counts, including an eight-opponent case beyond the safe floating-point integer range. They check deck sizes at each street, mixed two-/three-/four-way split weights, terminal zero-work states, inconsistent counters, revealed-only exports, and rejection of unrelated comparison data.
+
+The HTTP comparison checks also verify median arithmetic, speedup, actual worker counts, and all three repetitions per mode.
+
+Browser QA covers collapsing history, preserving state across tabs, arrow/Home/End tab navigation, selecting historical records without extra simulations, exported JSON, timeline inspection, serial/dynamic controls, three-way ties, and free calls with a zero pot. Layouts were checked at widths 320, 390, 768, 1024, and 1440 pixels.

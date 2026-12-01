@@ -8,18 +8,25 @@
   <title>PokerDaddy — Hand analyzer</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="analytics.js" defer></script>
+  <script src="computation.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
     <header class="app-header">
       <a class="brand" href="/" aria-label="PokerDaddy home"><span class="brand-symbol" aria-hidden="true">♠</span>PokerDaddy<span class="brand-label">HAND ANALYZER</span></a>
+      <nav class="app-tabs" role="tablist" aria-label="PokerDaddy views">
+        <button id="hand-tab" class="app-tab active" role="tab" aria-selected="true" aria-controls="hand-view" data-view="hand">Hand review</button>
+        <button id="computation-tab" class="app-tab" role="tab" aria-selected="false" aria-controls="computation-view" data-view="computation" tabindex="-1">Parallel computing</button>
+      </nav>
       <div class="header-actions"><button id="example-button" class="quiet-button">Load example</button><button id="new-button" class="outline-button">New hand</button></div>
     </header>
 
     <main>
-      <div class="page-heading"><div><p class="eyebrow">TEXAS HOLD’EM</p><h1>Hand review</h1><p class="page-description">Your cards, from preflop to river.</p></div><span id="example-label" class="example-label">Example hand</span></div>
       <div id="error-banner" class="error-banner" role="alert" hidden></div>
+      <section id="hand-view" role="tabpanel" aria-labelledby="hand-tab">
+      <div class="page-heading"><div><p class="eyebrow">TEXAS HOLD’EM</p><h1>Hand review</h1><p class="page-description">Your cards, from preflop to river.</p></div><span id="example-label" class="example-label">Example hand</span></div>
 
       <div class="workspace">
         <section class="hand-panel" aria-label="Your poker hand">
@@ -45,7 +52,11 @@
           </div>
           <p class="table-help">Select a card to edit it. Select an opponent to fold or restore them.</p>
 
-          <section class="history-section" aria-labelledby="history-title"><div class="section-heading"><h2 id="history-title">Hand history</h2><span class="secondary-text">Select a moment to revisit it</span></div><div id="history-list" class="history-list"><p class="empty-history">Your estimates will appear here.</p></div></section>
+          <details class="history-section" id="hand-history">
+            <summary><span id="history-title">Hand history</span><span class="history-summary"><span id="history-count">No recorded moments</span><span class="history-toggle" aria-hidden="true">+</span></span></summary>
+            <p class="history-hint">Select a moment to restore its cards, opponents, and chip amounts.</p>
+            <div id="history-list" class="history-list"><p class="empty-history">Your estimates will appear here.</p></div>
+          </details>
         </section>
 
         <aside class="results-column" aria-label="Analysis results">
@@ -68,9 +79,20 @@
           </section>
         </aside>
       </div>
-
-      <details class="performance-panel" id="performance-panel">
-        <summary><span><span class="performance-icon" aria-hidden="true">≋</span>Behind the estimate</span><span class="performance-summary"><span id="performance-summary">C++ · OpenMP</span><span class="disclosure-icon" aria-hidden="true">+</span></span></summary>
+      </section>
+      <section id="computation-view" role="tabpanel" aria-labelledby="computation-tab" hidden>
+        <div class="page-heading"><div><p class="eyebrow">THE PARALLEL COMPUTING PROJECT</p><h1>Behind the estimate</h1><p class="page-description">Inspect the simulation and how workers share the work.</p></div><button class="outline-button" data-view="hand">Edit hand</button></div>
+        <section class="lab-current" aria-label="Current simulation" aria-busy="true">
+          <div class="lab-context"><div id="lab-hand-context">Waiting for a complete hand</div><span id="lab-status" class="estimate-status" role="status">Calculating</span></div>
+          <dl class="lab-metrics">
+            <div><dt>Trials evaluated</dt><dd id="lab-trials">—</dd></div>
+            <div><dt>Engine time</dt><dd id="lab-elapsed">—</dd></div>
+            <div><dt>Trials per second</dt><dd id="lab-throughput">—</dd></div>
+            <div><dt>Actual workers</dt><dd id="lab-workers">—</dd></div>
+          </dl>
+        </section>
+      <section class="performance-panel" id="performance-panel">
+        <div class="performance-heading"><h2>Simulation settings</h2><span id="performance-summary" class="secondary-text">C++ · OpenMP</span></div>
         <div class="performance-content">
           <div class="performance-controls">
             <label>Trials<select id="trials-input"><option value="50000">50,000 · Quick</option><option value="200000" selected>200,000 · Standard</option><option value="500000">500,000 · Detailed</option><option value="1000000">1,000,000 · Extended</option></select></label>
@@ -80,11 +102,21 @@
             <label id="chunk-field" hidden>Dynamic chunk<input id="chunk-input" type="number" min="1" max="1000000" value="1024"></label>
           </div>
           <div class="performance-grid">
-            <div><div class="section-heading"><h2>Work distribution</h2><span id="trial-total" class="secondary-text">— trials</span></div><div id="worker-bars" class="worker-bars"></div><p class="model-note">Loop time includes deal generation, evaluation, and scheduling. Wait measures the final worker barrier.</p></div>
+            <div><div class="section-heading"><h2>Work distribution</h2><span id="trial-total" class="secondary-text">— trials</span></div><div id="worker-bars" class="worker-bars"></div><div class="section-heading worker-timing-heading"><h2>Worker time</h2><span class="chart-legend"><span class="legend-loop">Loop</span><span class="legend-wait">Barrier wait</span></span></div><div id="worker-timing" class="worker-timing"><p class="empty-history">Worker measurements appear after an estimate.</p></div><p class="model-note">Loop time includes deal generation, evaluation, and scheduling. Barrier wait measures the final synchronization point; it does not capture all idle time.</p></div>
             <div><div class="section-heading"><h2>Compare execution</h2><button id="compare-button" class="outline-button small-button">Run comparison</button></div><div id="comparison-results" class="comparison-results"><p class="comparison-placeholder">Run serial, static, and dynamic execution on this exact hand. Three measurements per design, with matching deals.</p></div><p class="model-note">Compute timings include engine setup, coordination, and merging. Browser, process startup, and HTTP time are excluded.</p></div>
           </div>
         </div>
-      </details>
+      </section>
+      <section class="calculation-section" aria-labelledby="calculation-title">
+        <div class="calculation-heading"><div><p class="eyebrow">THE ACTUAL CALCULATION</p><h2 id="calculation-title">From known cards to an estimate</h2></div><div class="calculation-actions"><label>Inspect estimate<select id="calculation-run"><option value="latest">Latest estimate</option></select></label><button id="export-run" class="outline-button small-button" disabled>Export JSON</button></div></div>
+        <div id="calculation-report"><p class="comparison-placeholder">Complete a hand to inspect its inputs, outcome counts, and formulas.</p></div>
+      </section>
+      <section class="timeline-section" aria-labelledby="timeline-title">
+        <div class="section-heading"><h2 id="timeline-title">Equity through this hand</h2><span class="secondary-text">Recorded states</span></div>
+        <div id="equity-timeline"><p class="comparison-placeholder">Analyze another state to see how the equity changes.</p></div>
+        <p class="model-note">Each point is a recorded hand state. Cards and active opponents can both change between points. The whiskers show the conservative 95% sampling range.</p>
+      </section>
+      </section>
       <footer class="app-footer"><span>PokerDaddy · v0.1</span><span>Monte Carlo estimates · Local computation</span></footer>
     </main>
   </div>

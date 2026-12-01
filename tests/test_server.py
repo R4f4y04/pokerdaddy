@@ -69,6 +69,14 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue(result["matching_counts"])
         self.assertEqual(len(result["runs"]), 3)
         self.assertTrue(all(len(run["times_ms"]) == 3 for run in result["runs"]))
+        self.assertEqual(result["scenario"]["board"], ["Js", "7d", "2s"])
+        self.assertEqual(result["counts"]["wins"] + result["counts"]["ties"] + result["counts"]["losses"], 1003)
+        baseline = next(run["median_ms"] for run in result["runs"] if run["mode"] == "serial")
+        for run in result["runs"]:
+            self.assertEqual(run["median_ms"], statistics.median(run["times_ms"]))
+            self.assertAlmostEqual(run["speedup"], baseline / run["median_ms"])
+            self.assertEqual(run["actual_workers"], 1 if run["mode"] == "serial" else 2)
+            self.assertEqual(run["worker_counts"], [run["actual_workers"]] * 3)
 
     def test_royal_board_and_fold_terminal(self):
         data = self.scenario()

@@ -104,6 +104,7 @@ def comparison(engine, data):
     for mode in modes:
         run_engine(engine, dict(data, mode=mode, trials=1000))
     samples = {mode: [] for mode in modes}
+    teams = {mode: [] for mode in modes}
     reference_counts = None
     start = time.perf_counter()
     for repeat in range(3):
@@ -115,16 +116,22 @@ def comparison(engine, data):
             if result["counts"] != reference_counts:
                 raise RuntimeError("Correctness check failed: the comparison produced different integer counts.")
             samples[mode].append(result["elapsed_ms"])
+            teams[mode].append(result["actual_workers"])
     baseline = statistics.median(samples["serial"])
     return {
         "trials": data.get("trials", 200000),
         "workers": data.get("workers", min(4, MAX_WEB_WORKERS)),
         "repeats": 3,
         "matching_counts": True,
+        "scenario": result["scenario"],
+        "counts": reference_counts,
+        "chunk": data.get("chunk", 1024),
         "wall_ms": (time.perf_counter() - start) * 1000,
         "runs": [
             {"mode": mode, "times_ms": samples[mode], "median_ms": statistics.median(samples[mode]),
-             "speedup": baseline / statistics.median(samples[mode])}
+             "speedup": baseline / statistics.median(samples[mode]),
+             "actual_workers": teams[mode][0] if len(set(teams[mode])) == 1 else None,
+             "worker_counts": teams[mode]}
             for mode in modes
         ],
     }

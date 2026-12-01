@@ -60,7 +60,13 @@ Barrier wait measures the explicit final barrier and can include runtime/OS effe
 
 The server binds to loopback, serves **web/**, and passes validated arguments to the engine without a shell. It admits one compute job at a time. The browser queues changed inputs and ignores stale responses.
 
-History snapshots restore cards, active seats, chip amounts, and simulation settings. Action entry records contributions and the resulting amount to call; it does not validate a complete betting-round state machine.
+History snapshots restore cards, active seats, chip amounts, and simulation settings. The history section is collapsible. Action entry records contributions and the resulting amount to call; it does not validate a complete betting-round state machine.
+
+The app-bar **Parallel computing** tab shares this state with Hand review. Its calculation inspector retains the actual engine output for each completed estimate. Inspecting an older result does not restore the hand or launch another simulation. The inspector uses the result’s revealed board rather than future replay cards.
+
+**web/analytics.js** contains independently tested exact combination counts and checked equity arithmetic. **web/computation.js** renders those facts, worker measurements, comparison repetitions, and the recorded-state timeline. Benchmark comparisons report actual team sizes per repetition. Exports attach comparisons only when the workload and counters match.
+
+See **docs/analytics.md** for the formulas, interpretation limits, and priorities for future measurements.
 
 ## Sampling range
 

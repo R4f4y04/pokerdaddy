@@ -31,6 +31,32 @@ let pendingAnalysis = null;
 let pickerTarget = null;
 let maxWorkers = 8;
 let pendingActionLabel = "";
+let recordedRuns = [];
+let nextRunId = 1;
+const computationView = new window.PokerComputationView();
+
+function selectView(view, focusTab = false) {
+  const selected = view === "computation" ? "computation" : "hand";
+  $("#hand-view").hidden = selected !== "hand";
+  $("#computation-view").hidden = selected !== "computation";
+  document.querySelectorAll(".app-tab").forEach((tab) => {
+    const active = tab.dataset.view === selected;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    if (active && focusTab) tab.focus();
+  });
+  window.history.replaceState(null, "", selected === "computation" ? "#computation" : location.pathname);
+  if (selected === "computation") computationView.renderTimeline();
+}
+
+document.querySelector(".app-tabs").addEventListener("keydown", (event) => {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  const current = $("#computation-tab").getAttribute("aria-selected") === "true";
+  const next = event.key === "Home" ? "hand" : event.key === "End" ? "computation" : current ? "hand" : "computation";
+  selectView(next, true);
+});
 
 function activeOpponents() {
   return state.seats.filter((seat) => seat.active).length;
@@ -112,6 +138,7 @@ function setStatus(text, busy = false) {
   $("#estimate-status").textContent = text;
   $("#estimate-status").classList.toggle("busy", busy);
   $(".equity-panel").classList.toggle("stale", busy);
+  computationView.setStatus(text, busy);
   $("#compare-button").disabled = analysisRunning || comparing || !result || result.terminal || !cardsComplete();
 }
 
@@ -127,6 +154,7 @@ function clearResults() {
   $("#performance-summary").textContent = "Waiting for a complete hand";
   $("#worker-bars").replaceChildren();
   $("#trial-total").textContent = "— trials";
+  computationView.clearCurrent();
   setStatus("Choose cards");
 }
 
@@ -176,24 +204,32 @@ function renderResult(value) {
     '%"></div></div><span class="worker-detail">' + number(worker.trials) +
     '<span class="worker-time">' + worker.loop_ms.toFixed(1) + " ms · " + worker.barrier_wait_ms.toFixed(1) + " wait</span></span></div>"
   ).join("") : '<p class="empty-history">The remaining player receives the pot.</p>';
+  computationView.updateCurrent(value);
   renderPrice();
   setStatus(value.terminal ? "Hand complete" : "Estimated");
 }
 
 function rememberHand() {
   const snapshot = clone(state);
+  const record = { id: nextRunId++, snapshot, result: clone(result), recordedAt: new Date().toISOString() };
+  recordedRuns.push(record);
+  recordedRuns = recordedRuns.slice(-32);
   const key = JSON.stringify([snapshot.hero, snapshot.board.slice(0, boardLengths[snapshot.street]),
     snapshot.street, snapshot.seats, snapshot.pot, snapshot.call]);
   if (history.length && history[history.length - 1].key === key) {
-    history[history.length - 1].equity = result.equity;
+    Object.assign(history[history.length - 1], {
+      snapshot, equity: result.equity, record,
+      action: pendingActionLabel || history[history.length - 1].action,
+    });
   } else {
-    history.push({ key, snapshot, equity: result.equity, action: pendingActionLabel });
+    history.push({ key, snapshot, equity: result.equity, action: pendingActionLabel, record });
     history = history.slice(-12);
   }
   renderHistory();
 }
 
 function renderHistory() {
+  $("#history-count").textContent = history.length ? history.length + (history.length === 1 ? " recorded moment" : " recorded moments") : "No recorded moments";
   $("#history-list").innerHTML = history.length ? history.slice().reverse().map((entry, reverseIndex) => {
     const opponents = entry.snapshot.seats.filter((seat) => seat.active).length;
     const board = entry.snapshot.board.slice(0, boardLengths[entry.snapshot.street]).join(" ");
@@ -203,10 +239,12 @@ function renderHistory() {
       opponents + (opponents === 1 ? " opponent" : " opponents") + (entry.action ? " · " + entry.action : board ? " · " + board : "") +
       "</span></span><strong>" + percent(entry.equity) + "</strong></button>";
   }).join("") : '<p class="empty-history">Your estimates will appear here.</p>';
+  computationView.updateRecords(recordedRuns, history);
 }
 
 function resetComparison() {
   if (comparing) return;
+  computationView.resetComparison();
   $("#comparison-results").innerHTML = '<p class="comparison-placeholder">Run serial, static, and dynamic execution on this exact hand. Three measurements per design, with matching deals.</p>';
 }
 
@@ -315,6 +353,8 @@ function setCard(card) {
 }
 
 document.addEventListener("click", (event) => {
+  const viewButton = event.target.closest("[data-view]");
+  if (viewButton) selectView(viewButton.dataset.view, !viewButton.classList.contains("app-tab"));
   const card = event.target.closest("[data-card-kind]");
   if (card) openPicker(card.dataset.cardKind, Number(card.dataset.cardIndex));
   const deckCard = event.target.closest("[data-deck-card]");
@@ -358,6 +398,8 @@ $("#example-button").addEventListener("click", () => {
   state = exampleState();
   state.workers = Math.min(state.workers, maxWorkers);
   history = [];
+  recordedRuns = [];
+  nextRunId = 1;
   renderTable();
   syncInputs();
   renderHistory();
@@ -367,6 +409,8 @@ $("#new-button").addEventListener("click", () => {
   const settings = { trials: state.trials, workers: state.workers, mode: state.mode, seed: state.seed, chunk: state.chunk };
   state = { ...exampleState(), ...settings, hero: [null, null], board: Array(5).fill(null), example: false };
   history = [];
+  recordedRuns = [];
+  nextRunId = 1;
   renderTable();
   syncInputs();
   renderHistory();
@@ -420,6 +464,7 @@ $("#card-picker").addEventListener("click", (event) => {
 $("#compare-button").addEventListener("click", async () => {
   if (!result || analysisRunning || comparing) return;
   comparing = true;
+  computationView.resetComparison();
   const comparedRevision = revision;
   const button = $("#compare-button");
   button.textContent = "Measuring…";
@@ -428,11 +473,7 @@ $("#compare-button").addEventListener("click", async () => {
   try {
     const comparison = await post("/api/compare", payload());
     if (comparedRevision === revision) {
-      $("#comparison-results").innerHTML =
-        '<table class="comparison-table"><thead><tr><th>Design</th><th>Median</th><th>Speedup</th></tr></thead><tbody>' +
-        comparison.runs.map((run) => "<tr><td>" + ({ serial: "Serial", static: "Static", dynamic: "Dynamic" }[run.mode]) +
-          "</td><td>" + run.median_ms.toFixed(1) + " ms</td><td>" + run.speedup.toFixed(2) + "×</td></tr>").join("") +
-        '</tbody></table><p class="comparison-success">Integer counts match across all nine runs.</p>';
+      computationView.showComparison(comparison);
     } else $("#comparison-results").innerHTML = '<p class="comparison-placeholder">The hand changed. Run a new comparison for the current state.</p>';
   } catch (error) {
     $("#comparison-results").replaceChildren();
@@ -452,6 +493,7 @@ $("#compare-button").addEventListener("click", async () => {
 });
 
 async function start() {
+  selectView(location.hash === "#computation" ? "computation" : "hand");
   renderTable();
   syncInputs();
   try {

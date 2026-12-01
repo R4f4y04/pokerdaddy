@@ -80,11 +80,31 @@ The app starts with **A♠ Q♠ against three opponents**.
 2. Select an opponent to fold them. Their contributed chips stay in the pot.
 3. Reveal **10♠** on the turn, then **2♦** on the river.
 4. Change the pot or call amount to compare the price against your equity.
-5. Open **Behind the estimate** for worker trial counts, loop times, and barrier waits. **Run comparison** runs serial, static, and dynamic execution three times each and verifies exact count agreement.
+5. Select the **Parallel computing** tab in the app bar. **Run comparison** runs serial, static, and dynamic execution three times each and verifies exact count agreement.
 
-Select a card to edit it. The card picker prevents duplicate known cards. **New hand** clears the cards and keeps simulation settings. Hand history stores twelve estimates in the current browser session; select one to restore its cards, opponents, and chip amounts. Reloading the page resets the session.
+Select a card to edit it. The card picker prevents duplicate known cards. **New hand** clears the cards and keeps simulation settings. Hand history starts collapsed; select its heading to expand it. It stores twelve hand states in the current browser session. Select a moment to restore its cards, opponents, and chip amounts. Reloading the page resets the session.
 
 **Record action** records a bet, raise, or call. Enter the new chips contributed now and your resulting amount to call. For a raise, enter the extra contribution, not a raise-to total. The app records these snapshots without enforcing a full betting-round state machine.
+
+## Parallel computing and calculation records
+
+The two app-bar tabs share the current hand. **Hand review** edits cards and actions. **Parallel computing** makes the course workload visible:
+
+- Current trial count, engine time, trial throughput, and actual worker count.
+- Per-worker trial totals and measured loop/barrier-wait bars.
+- Serial/static/dynamic median-time bars, the three individual measurements, speedup, and efficiency based on actual worker counts.
+- An explanation of the known cards, unseen deck, cards sampled per trial, and simulated hands ranked.
+- Actual win/tie/loss counts and the equity formula with separate weights for different split sizes.
+- The theoretical number of final deals, computed with exact integers, and a clear distinction between that count and sampled trials.
+- An equity timeline of recorded hand states, with sampling ranges.
+
+Under **The actual calculation**, **Inspect estimate** selects a previous run without changing the current hand or launching another simulation. **Latest estimate** follows new runs automatically. You can also select a timeline entry to inspect its calculation.
+
+**Export JSON** downloads that record’s inputs, actual engine output, worker measurements, and derived workload information. A benchmark comparison is included only when its scenario, seed, trial count, worker setting, chunk size, and integer counts match the exported record.
+
+The session retains 32 recent calculation runs, plus any older records attached to the twelve hand-history states. **New hand**, **Load example**, and page reload clear the records. They are not saved automatically.
+
+See the [parallel-computing screenshot](docs/images/parallel-computing.png) and [analytics design notes](docs/analytics.md) for the rationale, formulas, and suggested next additions.
 
 ## Use the CLI
 
@@ -121,6 +141,14 @@ Tests cover:
 - Real HTTP/CLI requests, split-pot equity, call-price arithmetic, and the three-design timing comparison.
 
 See [validation details](docs/validation.md).
+
+The frontend calculation helpers also have independent tests. If Node.js 18 or newer is installed, run:
+
+~~~sh
+node --test tests/analytics.test.cjs
+~~~
+
+Node is optional for these development tests; it is not needed to launch or use the app.
 
 ## Reproduce benchmarks
 
@@ -167,6 +195,8 @@ src/parallel.cpp         OpenMP distribution and worker measurements
 src/main.cpp             CLI and JSON output
 server.py                Local HTTP adapter, Python standard library
 web/                     Buildless HTML, CSS, and JavaScript
+web/analytics.js          Exact combination counts and checked calculation helpers
+web/computation.js        Recorded calculations and measured charts
 tests/                   Engine and HTTP/CLI correctness checks
 scripts/                 Launch helpers and benchmark runner
 docs/                    Architecture, validation, timings, report outline
