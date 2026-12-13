@@ -1,6 +1,6 @@
 # PokerDaddy submission
 
-Muhammad Rafay Akram **2023491** and Mohammad Musa Ali **2023330**
+Muhammad Rafay Akram **2023491**, Mohammad Musa Ali **2023330**, and Ahmad Talal **2023668**
 
 Open [the report PDF](docs/report/PokerDaddy_Project_Report.pdf) first. An [editable HTML version](docs/report/PokerDaddy_Project_Report.html) is included with the same report content. System screenshots and the chart source are in **docs/report/assets/**.
 

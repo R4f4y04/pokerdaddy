@@ -13,5 +13,5 @@
   },
   "all_checks_passed": true,
   "tested_source_package_sha256_before_evidence": "bb89e61de475778393cebf2bf4056d6c04c40d1de821555cfae2df0c2a65828b",
-  "final_archive_note": "The clean build ran before adding verification evidence and marking document/archive files as binary in .gitattributes. All application source, tests, report, screenshots and measurement files remain byte-identical to the tested package; the final packager verifies every archive entry."
+  "final_archive_note": "The clean build validated the application and tests. Subsequent changes update report/team documentation, verification evidence and binary-file attributes only. Application and test source remains unchanged; the final packager verifies every archive entry."
 }

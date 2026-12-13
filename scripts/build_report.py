@@ -108,7 +108,8 @@ def build_content(summary, raw, metadata, cases, env):
             {"type":"subtitle","text":"Parallel Processing Programming Project"},
             p("13 December 2026"),
             table(["Team member", "Student ID"], [
-                ["Muhammad Rafay Akram", "2023491"], ["Mohammad Musa Ali", "2023330"]], [3.7,1.3]),
+                ["Muhammad Rafay Akram", "2023491"], ["Mohammad Musa Ali", "2023330"],
+                ["Ahmad Talal", "2023668"]], [3.7,1.3]),
             h("Project overview"),
             p("PokerDaddy lets a player review a Texas Hold’em hand from preflop to river. The player enters two private cards, reveals community cards and records opponents folding. The system estimates outright wins, ties, losses and equity, which is the expected share of the pot after split pots are included."),
             p("We use Monte Carlo simulation because the unknown cards create a large set of possible deals. Each trial completes the board and opponents’ hands, compares the best five-card hands and adds to the result. These trials are independent, so they give us a useful workload for comparing serial execution with OpenMP."),
@@ -207,6 +208,7 @@ def build_content(summary, raw, metadata, cases, env):
             table(["Member", "Contribution"], [
                 ["Muhammad Rafay Akram\n2023491", "System backend, hand-analysis engine, and serial and parallel logic."],
                 ["Mohammad Musa Ali\n2023330", "Helped Rafay with the frontend; documentation, report preparation and reporting findings."],
+                ["Ahmad Talal\n2023668", "Contribution pending confirmation."],
             ], [1.8,3.2]),
             h("Credits and references"),
             p("The random generator uses the SplitMix64 transition and constants from Sebastiano Vigna’s public-domain implementation [1]. Its notice is reproduced in docs/credits.md. The evaluator and simulation integration are implemented in this project. OpenAI Codex assisted with development and report drafting."),
@@ -285,11 +287,11 @@ def main():
         canvas.saveState()
         canvas.setFont("Body",8.5); canvas.setFillColor(GRAY)
         canvas.drawString(52,A4[1]-29,"PokerDaddy  |  Parallel Processing Programming Project")
-        canvas.drawString(52,27,"Muhammad Rafay Akram 2023491  |  Mohammad Musa Ali 2023330")
+        canvas.drawString(52,27,"Team IDs 2023491  |  2023330  |  2023668")
         canvas.drawRightString(A4[0]-52,27,str(doc.page))
         canvas.restoreState()
     doc = SimpleDocTemplate(str(OUT/"PokerDaddy_Project_Report.pdf"),pagesize=A4,rightMargin=52,leftMargin=52,topMargin=49,bottomMargin=44,
-                            title="PokerDaddy Project Report",author="Muhammad Rafay Akram and Mohammad Musa Ali")
+                            title="PokerDaddy Project Report",author="Muhammad Rafay Akram, Mohammad Musa Ali and Ahmad Talal")
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     css = """body{font:15px/1.5 Calibri,Arial,sans-serif;color:#171717;background:#eceff1;margin:0} .page{box-sizing:border-box;width:210mm;min-height:297mm;margin:20px auto;background:white;padding:18mm}h1{font-size:30px;margin:0 0 8px}h2{font-size:21px;margin:15px 0 9px}p{margin:0 0 11px}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 15px}td,th{border:1px solid #d9d9d9;padding:7px;text-align:left}th{background:#233f56;color:white}tbody tr:nth-child(even){background:#f3f5f6}figure{margin:15px 0;text-align:center}img{max-width:100%;max-height:320px;object-fit:contain}figcaption,.caption{font-size:12px;color:#66727b;text-align:left}pre{white-space:pre-wrap;font-size:13px}.subtitle{font-size:18px}.equation{font-family:Calibri,Arial,sans-serif}@media print{body{background:white}.page{margin:0;break-after:page;min-height:auto;padding:0;width:auto}@page{size:A4;margin:18mm}}"""
     (OUT/"PokerDaddy_Project_Report.html").write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PokerDaddy Project Report</title><style>'+css+'</style></head><body>'+"".join(html_pages)+"</body></html>",encoding="utf-8")
