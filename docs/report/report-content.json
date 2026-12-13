@@ -1,0 +1,582 @@
+[
+  [
+    {
+      "type": "title",
+      "text": "PokerDaddy Project Report"
+    },
+    {
+      "type": "subtitle",
+      "text": "Parallel Processing Programming Project"
+    },
+    {
+      "type": "p",
+      "text": "13 December 2026"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Team member",
+        "Student ID"
+      ],
+      "rows": [
+        [
+          "Muhammad Rafay Akram",
+          "2023491"
+        ],
+        [
+          "Mohammad Musa Ali",
+          "2023330"
+        ]
+      ],
+      "widths": [
+        3.7,
+        1.3
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Project overview"
+    },
+    {
+      "type": "p",
+      "text": "PokerDaddy lets a player review a Texas Hold’em hand from preflop to river. The player enters two private cards, reveals community cards and records opponents folding. The system estimates outright wins, ties, losses and equity, which is the expected share of the pot after split pots are included."
+    },
+    {
+      "type": "p",
+      "text": "We use Monte Carlo simulation because the unknown cards create a large set of possible deals. Each trial completes the board and opponents’ hands, compares the best five-card hands and adds to the result. These trials are independent, so they give us a useful workload for comparing serial execution with OpenMP."
+    },
+    {
+      "type": "image",
+      "file": "hand-review.png",
+      "height": 230,
+      "caption": "Figure 1. The live Hand review screen with the example flop. Cards and active opponents are inputs to the simulation."
+    },
+    {
+      "type": "p",
+      "text": "The first version supports up to eight opponents, one common pot and uniformly random unknown opponent hands. It also compares equity with the price of a simple call. Side pots and opponent strategy inference are outside this version."
+    }
+  ],
+  [
+    {
+      "type": "h",
+      "text": "Simulation and equity calculation"
+    },
+    {
+      "type": "p",
+      "text": "Known cards are removed from a 52-card deck before trials start. Within a trial, missing board cards are drawn first, followed by two cards for every active opponent. A partial shuffle samples without replacement, so the same card cannot appear twice in one deal. Different trials can revisit the same final deal."
+    },
+    {
+      "type": "p",
+      "text": "The evaluator ranks the strongest five cards from each player’s seven available cards. An outright win contributes one pot to hero’s total share; a tie between k winners contributes 1/k. A loss contributes zero."
+    },
+    {
+      "type": "equation",
+      "text": "Win probability = W / N     Tie probability = T / N     Loss probability = L / N"
+    },
+    {
+      "type": "equation",
+      "text": "Equity = (W + S2 / 2 + S3 / 3 + ... + S9 / 9) / N"
+    },
+    {
+      "type": "h",
+      "text": "Example at the turn"
+    },
+    {
+      "type": "p",
+      "text": "With As Qs, board Js 7d 2s Ts and two opponents, six cards are known and 46 are unseen. Each trial fills one river card and four opponent cards, then ranks three hands. At 200,000 trials, this means 600,000 simulated hand evaluations."
+    },
+    {
+      "type": "p",
+      "text": "For seed 2026, this state produces 197,048 outright wins, no ties and 2,952 losses. The estimated equity is 197,048 / 200,000 = 98.524%. The turn is already a flush, but the sampled river can still let an opponent make a stronger hand."
+    },
+    {
+      "type": "image",
+      "file": "equity-calculation.png",
+      "height": 145,
+      "caption": "Figure 2. The calculation inspector displays the actual outcome formula and sampling range for the recorded turn."
+    },
+    {
+      "type": "p",
+      "text": "For a pot of 80 chips and a call of 20, break-even equity is 20 / (80 + 20) = 20%. Call EV is equity × (pot + call) − call. This assumes no fees and no further betting after the call."
+    },
+    {
+      "type": "p",
+      "text": "The 95% sampling range uses the conservative Hoeffding radius sqrt(ln(40) / (2N)). It describes sampling uncertainty under the model, not the accuracy of the random-opponent assumption."
+    }
+  ],
+  [
+    {
+      "type": "h",
+      "text": "Serial and parallel implementation"
+    },
+    {
+      "type": "p",
+      "text": "The main workload is written in C++17. Python serves the local browser interface and passes validated arguments to the executable. The HTML, CSS and JavaScript interface keeps the hand state, displays results and stores recent calculation records."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Version",
+        "How the trials are assigned",
+        "Source"
+      ],
+      "rows": [
+        [
+          "Serial reference",
+          "Plain loop from trial 0 to N − 1.",
+          "src/serial.cpp"
+        ],
+        [
+          "Static OpenMP",
+          "Approximately equal contiguous portions assigned to the worker team.",
+          "src/parallel.cpp"
+        ],
+        [
+          "Dynamic OpenMP",
+          "Workers request another chunk after finishing their current chunk.",
+          "src/parallel.cpp"
+        ]
+      ],
+      "widths": [
+        0.95,
+        2.9,
+        1.15
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Data ownership and dependencies"
+    },
+    {
+      "type": "p",
+      "text": "The prepared scenario and unseen-card list are shared read-only. Every trial uses a local deck, generator and temporary hands. Every worker accumulates its own integer counters. No shared win counter is updated inside the trial loop."
+    },
+    {
+      "type": "p",
+      "text": "The random stream depends on the user seed and trial index, rather than worker ID. Changing worker count or scheduling therefore keeps the same deals. After the parallel region finishes, the calling thread merges the counters and calculates probabilities and equity once."
+    },
+    {
+      "type": "h",
+      "text": "OpenMP operations"
+    },
+    {
+      "type": "p",
+      "text": "omp_set_schedule selects static or dynamic scheduling. The parallel region requests the chosen worker count; omp_get_num_threads records the team actually created. A for loop with schedule(runtime) and nowait evaluates the trials, followed by an explicit barrier. omp_get_wtime measures each worker’s loop and final barrier intervals."
+    },
+    {
+      "type": "p",
+      "text": "Partial result records are aligned to cache-line boundaries. Local decks and counters use a little more memory as workers are added, while avoiding synchronization on every trial. For this workload, that is a reasonable tradeoff."
+    },
+    {
+      "type": "h",
+      "text": "Design question"
+    },
+    {
+      "type": "p",
+      "text": "Our comparison asks whether dynamic scheduling reduces waiting enough to cover its extra coordination. The same evaluator, seed, trial count and opponent count are used for both designs. At one million trials, a dynamic chunk of 1,024 creates 977 work chunks; static scheduling assigns roughly one large portion per worker."
+    },
+    {
+      "type": "p",
+      "text": "The dependency between stages is straightforward: prepare the known state, partition trial indices, evaluate independent deals, merge partial counts, then display the estimate. There are no dependencies between individual trials."
+    }
+  ],
+  [
+    {
+      "type": "h",
+      "text": "Correctness checks"
+    },
+    {
+      "type": "p",
+      "text": "Correctness was checked before using the timings. Integer outcome counts must match exactly across serial, static and dynamic execution. Floating-point comparisons use a stated tolerance of 1e-12 where needed; derived equity is exactly equal across modes within the same compiled engine."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Check",
+        "Input or coverage",
+        "Observed result"
+      ],
+      "rows": [
+        [
+          "Normal input",
+          "Flop Js 7d 2s; As Qs; 3 opponents; 1,000 trials.",
+          "515 wins, 3 ties, 482 losses. Counts match in all three modes."
+        ],
+        [
+          "Uneven partition",
+          "1,003 trials with 4 workers.",
+          "Static worker totals 251 / 251 / 251 / 250; all 1,003 trials included."
+        ],
+        [
+          "Royal board",
+          "As Ks Qs Js Ts; hero 2c 3d; 2 opponents.",
+          "1,003 ties; equity 1/3 in all modes."
+        ],
+        [
+          "All opponents folded",
+          "0 active opponents.",
+          "Terminal equity 1; no trials or worker team."
+        ],
+        [
+          "More workers than trials",
+          "3 trials with 8 requested workers.",
+          "Exactly 3 trials completed; counts match serial."
+        ],
+        [
+          "Five-card evaluator",
+          "All 2,598,960 five-card hands.",
+          "Complete ranks agree with an independent reference; category totals match."
+        ],
+        [
+          "Seven-card evaluator",
+          "10,000 deterministic hands; all 21 five-card subsets per hand.",
+          "Optimized result agrees with the best reference subset."
+        ]
+      ],
+      "widths": [
+        1.0,
+        1.95,
+        2.05
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The uneven case also checks worker totals and trial-index fingerprints. For indices 0 through 1,002, the expected sum is 502,503. These diagnostic checks supplement the exact outcome comparisons; the fingerprints alone are not a proof of uniqueness."
+    },
+    {
+      "type": "p",
+      "text": "The three CTest suites passed, including HTTP/CLI integration. Eight additional JavaScript analytics tests passed. These cover exact combination counts, split weighting, terminal states and exports that exclude unrevealed cards."
+    },
+    {
+      "type": "code",
+      "text": "ctest --test-dir build -C Release --output-on-failure\nnode --test tests/analytics.test.cjs"
+    },
+    {
+      "type": "p",
+      "text": "The captured outputs and case-by-case engine JSON are in docs/report/evidence/. Source tests remain in tests/."
+    }
+  ],
+  [
+    {
+      "type": "h",
+      "text": "Experimental setup and timing results"
+    },
+    {
+      "type": "p",
+      "text": "Measurements were recorded on 13 December 2026 on an Intel Core i7-6820HQ laptop with 4 physical cores and 8 logical processors, running 64-bit Windows. The Release build uses GCC 15.2.0, C++17, -O3 -DNDEBUG and -fopenmp (OpenMP 4.5). CMake 4.2.0 and Python 3.13.7 were used."
+    },
+    {
+      "type": "p",
+      "text": "The workload is As Qs on flop Js 7d 2s against three opponents, seed 2026. Input size is the trial count: 100,000 or 1,000,000. Worker configurations are 1, 2 and 4; the dynamic chunk is 1,024."
+    },
+    {
+      "type": "p",
+      "text": "There are 42 measured runs. Each configuration has three repetitions and an unmeasured warm-up. Configuration order is shuffled with a fixed seed. Required thread coordination and merging are inside the C++ timer; process startup, Python, HTTP and rendering are outside it. Whole-process wall time is also saved separately."
+    },
+    {
+      "type": "h",
+      "text": "One hundred thousand trials"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Design",
+        "Workers",
+        "Median ms",
+        "Min–max ms",
+        "Speedup"
+      ],
+      "rows": [
+        [
+          "Serial",
+          "1",
+          "46.660",
+          "45.639–47.591",
+          "1.00x"
+        ],
+        [
+          "Static",
+          "1",
+          "50.787",
+          "46.357–51.224",
+          "0.92x"
+        ],
+        [
+          "Static",
+          "2",
+          "23.971",
+          "23.848–30.008",
+          "1.95x"
+        ],
+        [
+          "Static",
+          "4",
+          "19.199",
+          "18.588–19.789",
+          "2.43x"
+        ],
+        [
+          "Dynamic",
+          "1",
+          "48.154",
+          "47.576–48.370",
+          "0.97x"
+        ],
+        [
+          "Dynamic",
+          "2",
+          "24.309",
+          "23.919–25.000",
+          "1.92x"
+        ],
+        [
+          "Dynamic",
+          "4",
+          "17.764",
+          "16.108–18.482",
+          "2.63x"
+        ]
+      ],
+      "widths": [
+        1.0,
+        0.65,
+        0.95,
+        1.55,
+        0.75
+      ]
+    },
+    {
+      "type": "h",
+      "text": "One million trials"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Design",
+        "Workers",
+        "Median ms",
+        "Min–max ms",
+        "Speedup"
+      ],
+      "rows": [
+        [
+          "Serial",
+          "1",
+          "552.549",
+          "512.966–606.933",
+          "1.00x"
+        ],
+        [
+          "Static",
+          "1",
+          "518.610",
+          "454.873–534.408",
+          "1.07x"
+        ],
+        [
+          "Static",
+          "2",
+          "253.613",
+          "244.191–287.278",
+          "2.18x"
+        ],
+        [
+          "Static",
+          "4",
+          "152.954",
+          "152.357–153.607",
+          "3.61x"
+        ],
+        [
+          "Dynamic",
+          "1",
+          "534.174",
+          "510.767–548.630",
+          "1.03x"
+        ],
+        [
+          "Dynamic",
+          "2",
+          "245.196",
+          "245.148–248.476",
+          "2.25x"
+        ],
+        [
+          "Dynamic",
+          "4",
+          "146.411",
+          "140.773–148.711",
+          "3.77x"
+        ]
+      ],
+      "widths": [
+        1.0,
+        0.65,
+        0.95,
+        1.55,
+        0.75
+      ]
+    },
+    {
+      "type": "p",
+      "text": "All times are milliseconds. Speedup is median serial time divided by median design time for the same input size. Full precision, every repetition and per-worker details are retained in docs/measurements/submission-2026-12-13/."
+    }
+  ],
+  [
+    {
+      "type": "h",
+      "text": "Findings from the measurements"
+    },
+    {
+      "type": "chart"
+    },
+    {
+      "type": "caption",
+      "text": "Figure 3. Speedup calculated from the recorded medians. The dashed line is an ideal reference, not a measured result."
+    },
+    {
+      "type": "p",
+      "text": "Using four workers made a clear difference. At one million trials, serial execution took 552.549 ms at the median. Static scheduling brought that down to 152.954 ms, or 3.61x speedup. Dynamic scheduling finished in 146.411 ms, giving 3.77x. Most of the benefit here comes from sharing the trial evaluations across cores."
+    },
+    {
+      "type": "p",
+      "text": "The smaller input did not scale as well. Four workers gave 2.43x with static scheduling and 2.63x with dynamic scheduling. The larger job gave the threads more useful work relative to setup and coordination. We would still avoid reading too much into the exact difference, because each configuration only has three samples."
+    },
+    {
+      "type": "p",
+      "text": "Dynamic scheduling was faster than static at four workers in this run. For one million trials, its median time was about 4.3% lower. This answers our design question for the measured input: requesting smaller chunks paid off here, even though static assigned equal trial counts. It does not mean dynamic scheduling will always be the better option."
+    },
+    {
+      "type": "p",
+      "text": "The serial million-trial samples were 552.5495, 606.9329 and 512.9656 ms. We kept the slow 606.9329 ms sample instead of removing it. The spread matters because every reported speedup uses the serial median as its baseline."
+    },
+    {
+      "type": "p",
+      "text": "There is also a useful warning in the one-worker results. Static OpenMP at one million trials had a 518.6095 ms median, below the serial median even though it used only one worker. That is not a gain from extra parallelism. It shows execution-path or machine-state variation, so these measurements should not be treated as fixed performance guarantees."
+    },
+    {
+      "type": "p",
+      "text": "The laptop was used as a normal development machine. Power mode, AC/battery state, CPU affinity and unrelated background activity were not controlled. More repeats under controlled conditions would make a stronger comparison. The current results support the benefit of multiple workers more clearly than a universal claim about one scheduler."
+    }
+  ],
+  [
+    {
+      "type": "h",
+      "text": "Waiting and the scheduling tradeoff"
+    },
+    {
+      "type": "p",
+      "text": "Equal amounts of work did not give equal finishing times. In the million-trial static runs, each of the four workers received exactly 250,000 trials. Some workers still reached the final barrier earlier and waited for the slowest worker."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Design",
+        "Median loop ms for workers 1 / 2 / 3 / 4",
+        "Median barrier wait ms for workers 1 / 2 / 3 / 4"
+      ],
+      "rows": [
+        [
+          "Static",
+          "149.0 / 143.0 / 145.0 / 150.0",
+          "3.0 / 8.0 / 8.0 / 0.0"
+        ],
+        [
+          "Dynamic",
+          "146.0 / 146.0 / 146.0 / 146.0",
+          "1.0 / 0.0 / 0.0 / 1.0"
+        ]
+      ],
+      "widths": [
+        0.75,
+        2.2,
+        2.05
+      ]
+    },
+    {
+      "type": "p",
+      "text": "With dynamic scheduling, workers completed different trial counts but finished their loops closer together. In the first million-trial dynamic run, the counts were 264,192, 244,736, 253,504 and 237,568. Their sum was still exactly one million."
+    },
+    {
+      "type": "p",
+      "text": "This final synchronization point is one observed bottleneck: the merge cannot start until the whole team finishes. Dynamic chunks reduced the measured final waits in this dataset, which is consistent with the lower elapsed time. Those waits cannot explain every timing difference, and adding them together would not give wall-clock overhead."
+    },
+    {
+      "type": "image",
+      "file": "parallel-comparison.png",
+      "height": 235,
+      "caption": "Figure 4. The live Parallel computing view exposes worker counts, loop/wait intervals and three measurements per design. This screenshot uses 200,000 trials; the report tables use the separate 100,000/1,000,000-trial benchmark matrix."
+    },
+    {
+      "type": "p",
+      "text": "Static scheduling needs less work-request coordination. Dynamic scheduling can compensate for workers progressing at different rates, but requests more chunks from the runtime. Thread-local decks and tallies avoid frequent locking at the cost of small per-worker storage. The measurements help us choose between these costs rather than assuming finer balancing is free."
+    }
+  ],
+  [
+    {
+      "type": "h",
+      "text": "Running the submitted system"
+    },
+    {
+      "type": "p",
+      "text": "Extract the ZIP, open PowerShell in the PokerDaddy folder and run the command below. The helper finds a standard MSYS2 toolchain, builds the executable and starts the local server. Open http://127.0.0.1:8000 in a browser and leave the terminal running."
+    },
+    {
+      "type": "code",
+      "text": "powershell -ExecutionPolicy Bypass -File .\\scripts\\run.ps1"
+    },
+    {
+      "type": "p",
+      "text": "README.md contains prerequisites, manual build commands and Linux instructions. The source has separate serial and parallel runners. The ZIP also includes raw measurements, correctness evidence, screenshots, the original vision document and this report in PDF and editable HTML."
+    },
+    {
+      "type": "h",
+      "text": "Scope and limitations"
+    },
+    {
+      "type": "p",
+      "text": "Unknown opponents are uniformly random. A raise changes the pot and amount to call, but does not imply stronger cards. We handle one pot without fees, unequal all-ins or side-pot eligibility. Call EV assumes no further betting. History is held in the current browser session; JSON exports preserve selected calculation records."
+    },
+    {
+      "type": "p",
+      "text": "Testing was performed on Windows. Linux build/run instructions are provided, but this submission does not claim Linux execution was verified. The probability range describes Monte Carlo sampling error, not errors caused by the simplified opponent model."
+    },
+    {
+      "type": "h",
+      "text": "Team contributions"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Member",
+        "Contribution"
+      ],
+      "rows": [
+        [
+          "Muhammad Rafay Akram\n2023491",
+          "System backend, hand-analysis engine, and serial and parallel logic."
+        ],
+        [
+          "Mohammad Musa Ali\n2023330",
+          "Helped Rafay with the frontend; documentation, report preparation and reporting findings."
+        ]
+      ],
+      "widths": [
+        1.8,
+        3.2
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Credits and references"
+    },
+    {
+      "type": "p",
+      "text": "The random generator uses the SplitMix64 transition and constants from Sebastiano Vigna’s public-domain implementation [1]. Its notice is reproduced in docs/credits.md. The evaluator and simulation integration are implemented in this project. OpenAI Codex assisted with development and report drafting."
+    },
+    {
+      "type": "p",
+      "text": "[1] Sebastiano Vigna, SplitMix64 implementation. https://prng.di.unimi.it/splitmix64.c<br/>[2] OpenMP Architecture Review Board, OpenMP API specification. https://www.openmp.org/specifications/<br/>[3] PokerStars, Comparing Poker Hands. https://www.pokerstars.com/poker/games/rules/hand-rankings/comparing-poker-hands/<br/>[4] Parallel Processing Programming Project brief supplied for the course."
+    }
+  ]
+]

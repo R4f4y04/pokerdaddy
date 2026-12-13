@@ -1,0 +1,25 @@
+{
+  "url": "http://127.0.0.1:8000/#computation",
+  "viewport": {
+    "width": 1200,
+    "height": 1050
+  },
+  "source": "Live local application; screenshots captured with Playwright",
+  "hand": "As Qs",
+  "flop": [
+    "Js",
+    "7d",
+    "2s"
+  ],
+  "turn": [
+    "Js",
+    "7d",
+    "2s",
+    "Ts"
+  ],
+  "turnOpponents": 2,
+  "seed": "2026",
+  "trials": 200000,
+  "performancePanelUses": "Independent interactive 200000-trial comparison; report timing tables use the separately recorded 100000/1000000-trial benchmark matrix.",
+  "pageErrors": []
+}

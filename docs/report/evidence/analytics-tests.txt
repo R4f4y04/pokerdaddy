@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: card combinations use exact integer arithmetic
+ok 1 - card combinations use exact integer arithmetic
+  ---
+  duration_ms: 2.9858
+  type: 'test'
+  ...
+# Subtest: final deal counts distinguish board completions and labeled opponent seats
+ok 2 - final deal counts distinguish board completions and labeled opponent seats
+  ---
+  duration_ms: 0.3701
+  type: 'test'
+  ...
+# Subtest: each street has the right known and unknown cards
+ok 3 - each street has the right known and unknown cards
+  ---
+  duration_ms: 0.6054
+  type: 'test'
+  ...
+# Subtest: equity weights two-, three-, and four-way ties separately
+ok 4 - equity weights two-, three-, and four-way ties separately
+  ---
+  duration_ms: 1.1426
+  type: 'test'
+  ...
+# Subtest: a royal board's three-way split has zero outright wins and one-third equity
+ok 5 - a royal board's three-way split has zero outright wins and one-third equity
+  ---
+  duration_ms: 1.4874
+  type: 'test'
+  ...
+# Subtest: terminal wins need no simulated work or division by zero
+ok 6 - terminal wins need no simulated work or division by zero
+  ---
+  duration_ms: 0.2444
+  type: 'test'
+  ...
+# Subtest: corrupted outcome counts and equity are rejected
+ok 7 - corrupted outcome counts and equity are rejected
+  ---
+  duration_ms: 0.6004
+  type: 'test'
+  ...
+# Subtest: exports use only revealed cards and attach only matching comparisons
+ok 8 - exports use only revealed cards and attach only matching comparisons
+  ---
+  duration_ms: 0.6194
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 291.613

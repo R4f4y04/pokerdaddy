@@ -1,4 +1,5 @@
 * text=auto eol=lf
-*.docx -text
-*.pdf -text
-*.png -text
+*.docx binary
+*.pdf binary
+*.png binary
+*.zip binary

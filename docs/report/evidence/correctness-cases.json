@@ -1,0 +1,1270 @@
+{
+  "normal": {
+    "hero": "As Qs",
+    "board": "Js 7d 2s",
+    "opponents": 3,
+    "trials_requested": 1000,
+    "requested_workers": 4,
+    "exact_counts_match": true,
+    "results": {
+      "serial": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [
+            "Js",
+            "7d",
+            "2s"
+          ],
+          "opponents": 3,
+          "seed": "2026"
+        },
+        "mode": "serial",
+        "requested_workers": 4,
+        "actual_workers": 1,
+        "chunk_size": 0,
+        "trials_requested": 1000,
+        "trials_completed": 1000,
+        "counts": {
+          "wins": 515,
+          "losses": 482,
+          "ties": 3,
+          "split_counts": [
+            0,
+            515,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "499500",
+          "trial_index_xor": "0"
+        },
+        "probabilities": {
+          "win": 0.515,
+          "tie": 0.003,
+          "loss": 0.482
+        },
+        "equity": 0.5165,
+        "equity_interval": {
+          "low": 0.473553059165,
+          "high": 0.559446940835,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 0.5489,
+        "trials_per_second": 1821825.46912,
+        "made_hand": "High card",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 1000,
+            "loop_ms": 0.5469,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      },
+      "static": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [
+            "Js",
+            "7d",
+            "2s"
+          ],
+          "opponents": 3,
+          "seed": "2026"
+        },
+        "mode": "static",
+        "requested_workers": 4,
+        "actual_workers": 4,
+        "chunk_size": 0,
+        "trials_requested": 1000,
+        "trials_completed": 1000,
+        "counts": {
+          "wins": 515,
+          "losses": 482,
+          "ties": 3,
+          "split_counts": [
+            0,
+            515,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "499500",
+          "trial_index_xor": "0"
+        },
+        "probabilities": {
+          "win": 0.515,
+          "tie": 0.003,
+          "loss": 0.482
+        },
+        "equity": 0.5165,
+        "equity_interval": {
+          "low": 0.473553059165,
+          "high": 0.559446940835,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 2.1046,
+        "trials_per_second": 475149.672147,
+        "made_hand": "High card",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 250,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 1,
+            "trials": 250,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 2,
+            "trials": 250,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 3,
+            "trials": 250,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      },
+      "dynamic": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [
+            "Js",
+            "7d",
+            "2s"
+          ],
+          "opponents": 3,
+          "seed": "2026"
+        },
+        "mode": "dynamic",
+        "requested_workers": 4,
+        "actual_workers": 4,
+        "chunk_size": 37,
+        "trials_requested": 1000,
+        "trials_completed": 1000,
+        "counts": {
+          "wins": 515,
+          "losses": 482,
+          "ties": 3,
+          "split_counts": [
+            0,
+            515,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "499500",
+          "trial_index_xor": "0"
+        },
+        "probabilities": {
+          "win": 0.515,
+          "tie": 0.003,
+          "loss": 0.482
+        },
+        "equity": 0.5165,
+        "equity_interval": {
+          "low": 0.473553059165,
+          "high": 0.559446940835,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 2.1839,
+        "trials_per_second": 457896.423829,
+        "made_hand": "High card",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 371,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 1,
+            "trials": 222,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 2,
+            "trials": 148,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 3,
+            "trials": 259,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      }
+    }
+  },
+  "uneven": {
+    "hero": "As Qs",
+    "board": "Js 7d 2s",
+    "opponents": 3,
+    "trials_requested": 1003,
+    "requested_workers": 4,
+    "exact_counts_match": true,
+    "results": {
+      "serial": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [
+            "Js",
+            "7d",
+            "2s"
+          ],
+          "opponents": 3,
+          "seed": "2026"
+        },
+        "mode": "serial",
+        "requested_workers": 4,
+        "actual_workers": 1,
+        "chunk_size": 0,
+        "trials_requested": 1003,
+        "trials_completed": 1003,
+        "counts": {
+          "wins": 517,
+          "losses": 483,
+          "ties": 3,
+          "split_counts": [
+            0,
+            517,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "502503",
+          "trial_index_xor": "1003"
+        },
+        "probabilities": {
+          "win": 0.515453639083,
+          "tie": 0.00299102691924,
+          "loss": 0.481555333998
+        },
+        "equity": 0.516949152542,
+        "equity_interval": {
+          "low": 0.474066487534,
+          "high": 0.55983181755,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 0.4686,
+        "trials_per_second": 2140418.26718,
+        "made_hand": "High card",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 1003,
+            "loop_ms": 0.4665,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      },
+      "static": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [
+            "Js",
+            "7d",
+            "2s"
+          ],
+          "opponents": 3,
+          "seed": "2026"
+        },
+        "mode": "static",
+        "requested_workers": 4,
+        "actual_workers": 4,
+        "chunk_size": 0,
+        "trials_requested": 1003,
+        "trials_completed": 1003,
+        "counts": {
+          "wins": 517,
+          "losses": 483,
+          "ties": 3,
+          "split_counts": [
+            0,
+            517,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "502503",
+          "trial_index_xor": "1003"
+        },
+        "probabilities": {
+          "win": 0.515453639083,
+          "tie": 0.00299102691924,
+          "loss": 0.481555333998
+        },
+        "equity": 0.516949152542,
+        "equity_interval": {
+          "low": 0.474066487534,
+          "high": 0.55983181755,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 2.1587,
+        "trials_per_second": 464631.491175,
+        "made_hand": "High card",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 251,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 1,
+            "trials": 251,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 2,
+            "trials": 251,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 3,
+            "trials": 250,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      },
+      "dynamic": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [
+            "Js",
+            "7d",
+            "2s"
+          ],
+          "opponents": 3,
+          "seed": "2026"
+        },
+        "mode": "dynamic",
+        "requested_workers": 4,
+        "actual_workers": 4,
+        "chunk_size": 37,
+        "trials_requested": 1003,
+        "trials_completed": 1003,
+        "counts": {
+          "wins": 517,
+          "losses": 483,
+          "ties": 3,
+          "split_counts": [
+            0,
+            517,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "502503",
+          "trial_index_xor": "1003"
+        },
+        "probabilities": {
+          "win": 0.515453639083,
+          "tie": 0.00299102691924,
+          "loss": 0.481555333998
+        },
+        "equity": 0.516949152542,
+        "equity_interval": {
+          "low": 0.474066487534,
+          "high": 0.55983181755,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 1.7532,
+        "trials_per_second": 572096.737394,
+        "made_hand": "High card",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 370,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 1,
+            "trials": 259,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 2,
+            "trials": 222,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 3,
+            "trials": 152,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      }
+    }
+  },
+  "royal_board": {
+    "hero": "2c 3d",
+    "board": "As Ks Qs Js Ts",
+    "opponents": 2,
+    "trials_requested": 1003,
+    "requested_workers": 4,
+    "exact_counts_match": true,
+    "results": {
+      "serial": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "2c",
+            "3d"
+          ],
+          "board": [
+            "As",
+            "Ks",
+            "Qs",
+            "Js",
+            "Ts"
+          ],
+          "opponents": 2,
+          "seed": "2026"
+        },
+        "mode": "serial",
+        "requested_workers": 4,
+        "actual_workers": 1,
+        "chunk_size": 0,
+        "trials_requested": 1003,
+        "trials_completed": 1003,
+        "counts": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 1003,
+          "split_counts": [
+            0,
+            0,
+            0,
+            1003,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "502503",
+          "trial_index_xor": "1003"
+        },
+        "probabilities": {
+          "win": 0,
+          "tie": 1,
+          "loss": 0
+        },
+        "equity": 0.333333333333,
+        "equity_interval": {
+          "low": 0.290450668325,
+          "high": 0.376215998341,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 0.1658,
+        "trials_per_second": 6049457.17732,
+        "made_hand": "Royal flush",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 1003,
+            "loop_ms": 0.1641,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      },
+      "static": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "2c",
+            "3d"
+          ],
+          "board": [
+            "As",
+            "Ks",
+            "Qs",
+            "Js",
+            "Ts"
+          ],
+          "opponents": 2,
+          "seed": "2026"
+        },
+        "mode": "static",
+        "requested_workers": 4,
+        "actual_workers": 4,
+        "chunk_size": 0,
+        "trials_requested": 1003,
+        "trials_completed": 1003,
+        "counts": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 1003,
+          "split_counts": [
+            0,
+            0,
+            0,
+            1003,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "502503",
+          "trial_index_xor": "1003"
+        },
+        "probabilities": {
+          "win": 0,
+          "tie": 1,
+          "loss": 0
+        },
+        "equity": 0.333333333333,
+        "equity_interval": {
+          "low": 0.290450668325,
+          "high": 0.376215998341,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 1.3921,
+        "trials_per_second": 720494.217369,
+        "made_hand": "Royal flush",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 251,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 1,
+            "trials": 251,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 2,
+            "trials": 251,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 3,
+            "trials": 250,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      },
+      "dynamic": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "2c",
+            "3d"
+          ],
+          "board": [
+            "As",
+            "Ks",
+            "Qs",
+            "Js",
+            "Ts"
+          ],
+          "opponents": 2,
+          "seed": "2026"
+        },
+        "mode": "dynamic",
+        "requested_workers": 4,
+        "actual_workers": 4,
+        "chunk_size": 37,
+        "trials_requested": 1003,
+        "trials_completed": 1003,
+        "counts": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 1003,
+          "split_counts": [
+            0,
+            0,
+            0,
+            1003,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "502503",
+          "trial_index_xor": "1003"
+        },
+        "probabilities": {
+          "win": 0,
+          "tie": 1,
+          "loss": 0
+        },
+        "equity": 0.333333333333,
+        "equity_interval": {
+          "low": 0.290450668325,
+          "high": 0.376215998341,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 1.5887,
+        "trials_per_second": 631333.794927,
+        "made_hand": "Royal flush",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 370,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 1,
+            "trials": 596,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 2,
+            "trials": 37,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 3,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      }
+    }
+  },
+  "all_folded": {
+    "hero": "As Qs",
+    "board": "",
+    "opponents": 0,
+    "trials_requested": 1003,
+    "requested_workers": 4,
+    "exact_counts_match": true,
+    "results": {
+      "serial": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [],
+          "opponents": 0,
+          "seed": "2026"
+        },
+        "mode": "serial",
+        "requested_workers": 4,
+        "actual_workers": 0,
+        "chunk_size": 0,
+        "trials_requested": 1003,
+        "trials_completed": 0,
+        "counts": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "split_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "0",
+          "trial_index_xor": "0"
+        },
+        "probabilities": {
+          "win": 1,
+          "tie": 0,
+          "loss": 0
+        },
+        "equity": 1,
+        "equity_interval": {
+          "low": 1,
+          "high": 1,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": true,
+        "elapsed_ms": 0.0001,
+        "trials_per_second": 0,
+        "made_hand": "Unpaired",
+        "workers": [],
+        "call_analysis": null
+      },
+      "static": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [],
+          "opponents": 0,
+          "seed": "2026"
+        },
+        "mode": "static",
+        "requested_workers": 4,
+        "actual_workers": 0,
+        "chunk_size": 0,
+        "trials_requested": 1003,
+        "trials_completed": 0,
+        "counts": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "split_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "0",
+          "trial_index_xor": "0"
+        },
+        "probabilities": {
+          "win": 1,
+          "tie": 0,
+          "loss": 0
+        },
+        "equity": 1,
+        "equity_interval": {
+          "low": 1,
+          "high": 1,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": true,
+        "elapsed_ms": 0.0001,
+        "trials_per_second": 0,
+        "made_hand": "Unpaired",
+        "workers": [],
+        "call_analysis": null
+      },
+      "dynamic": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [],
+          "opponents": 0,
+          "seed": "2026"
+        },
+        "mode": "dynamic",
+        "requested_workers": 4,
+        "actual_workers": 0,
+        "chunk_size": 37,
+        "trials_requested": 1003,
+        "trials_completed": 0,
+        "counts": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "split_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "0",
+          "trial_index_xor": "0"
+        },
+        "probabilities": {
+          "win": 1,
+          "tie": 0,
+          "loss": 0
+        },
+        "equity": 1,
+        "equity_interval": {
+          "low": 1,
+          "high": 1,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": true,
+        "elapsed_ms": 0.0002,
+        "trials_per_second": 0,
+        "made_hand": "Unpaired",
+        "workers": [],
+        "call_analysis": null
+      }
+    }
+  },
+  "more_workers_than_trials": {
+    "hero": "As Qs",
+    "board": "",
+    "opponents": 3,
+    "trials_requested": 3,
+    "requested_workers": 8,
+    "exact_counts_match": true,
+    "results": {
+      "serial": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [],
+          "opponents": 3,
+          "seed": "2026"
+        },
+        "mode": "serial",
+        "requested_workers": 8,
+        "actual_workers": 1,
+        "chunk_size": 0,
+        "trials_requested": 3,
+        "trials_completed": 3,
+        "counts": {
+          "wins": 1,
+          "losses": 2,
+          "ties": 0,
+          "split_counts": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "3",
+          "trial_index_xor": "3"
+        },
+        "probabilities": {
+          "win": 0.333333333333,
+          "tie": 0,
+          "loss": 0.666666666667
+        },
+        "equity": 0.333333333333,
+        "equity_interval": {
+          "low": 0,
+          "high": 1,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 0.0077,
+        "trials_per_second": 389610.38961,
+        "made_hand": "Unpaired",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 3,
+            "loop_ms": 0.0064,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      },
+      "static": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [],
+          "opponents": 3,
+          "seed": "2026"
+        },
+        "mode": "static",
+        "requested_workers": 8,
+        "actual_workers": 8,
+        "chunk_size": 0,
+        "trials_requested": 3,
+        "trials_completed": 3,
+        "counts": {
+          "wins": 1,
+          "losses": 2,
+          "ties": 0,
+          "split_counts": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "3",
+          "trial_index_xor": "3"
+        },
+        "probabilities": {
+          "win": 0.333333333333,
+          "tie": 0,
+          "loss": 0.666666666667
+        },
+        "equity": 0.333333333333,
+        "equity_interval": {
+          "low": 0,
+          "high": 1,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 2.0019,
+        "trials_per_second": 1498.57635247,
+        "made_hand": "Unpaired",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 1,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 1,
+            "trials": 1,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 2,
+            "trials": 1,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 3,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 4,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 5,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 6,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 7,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      },
+      "dynamic": {
+        "version": "0.1.0",
+        "build": {
+          "compiler": "15.2.0",
+          "openmp": 201511,
+          "release": true
+        },
+        "scenario": {
+          "hero": [
+            "As",
+            "Qs"
+          ],
+          "board": [],
+          "opponents": 3,
+          "seed": "2026"
+        },
+        "mode": "dynamic",
+        "requested_workers": 8,
+        "actual_workers": 8,
+        "chunk_size": 37,
+        "trials_requested": 3,
+        "trials_completed": 3,
+        "counts": {
+          "wins": 1,
+          "losses": 2,
+          "ties": 0,
+          "split_counts": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trial_index_sum": "3",
+          "trial_index_xor": "3"
+        },
+        "probabilities": {
+          "win": 0.333333333333,
+          "tie": 0,
+          "loss": 0.666666666667
+        },
+        "equity": 0.333333333333,
+        "equity_interval": {
+          "low": 0,
+          "high": 1,
+          "confidence": 0.95,
+          "method": "Hoeffding"
+        },
+        "terminal": false,
+        "elapsed_ms": 2.9394,
+        "trials_per_second": 1020.61645234,
+        "made_hand": "Unpaired",
+        "workers": [
+          {
+            "id": 0,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 1,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 2,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 3,
+            "trials": 3,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 4,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 5,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 6,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          },
+          {
+            "id": 7,
+            "trials": 0,
+            "loop_ms": 0,
+            "barrier_wait_ms": 0
+          }
+        ],
+        "call_analysis": null
+      }
+    }
+  }
+}

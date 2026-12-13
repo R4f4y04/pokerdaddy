@@ -4,6 +4,8 @@ A Texas Hold’em hand analyzer for our parallel processing project. Replay a ha
 
 The engine has a serial reference and two OpenMP work-distribution choices. The browser calls the engine through a local Python server. No JavaScript packages, database, API key, or Python packages are needed.
 
+The course submission is described in [START_HERE.md](START_HERE.md). The [report PDF](docs/report/PokerDaddy_Project_Report.pdf), [editable HTML](docs/report/PokerDaddy_Project_Report.html), team contributions and fresh 13 December measurements are included. The generated source/report ZIP is under **submission/**.
+
 ![PokerDaddy showing the example flop and a measured equity estimate](docs/images/hand-review.png)
 
 ## Quick start
@@ -169,6 +171,20 @@ This produces **42 measured runs**: the serial reference and both parallel desig
 Speedup is **median serial time / median parallel time**. Raw samples retain outliers. Engine timing includes deal generation, evaluation, OpenMP coordination, and merging. A separate wall-time column includes subprocess startup.
 
 See [methodology](docs/benchmarks.md), [initial measurements](docs/measurements/initial/summary.csv), and the [report outline](docs/report-outline.md). The team should write its own interpretation of the measured comparisons, as requested in the brief.
+
+The completed report uses [the submission measurement set](docs/measurements/submission-2026-12-13/summary.csv). It preserves all 42 samples and discusses the observed variation; the earlier initial measurements are kept separately.
+
+## Rebuild the report and submission archive
+
+These authoring tools are optional and are not needed to run the app. Install **requirements-report.txt** to regenerate the PDF using **python scripts/build_report.py**. The script also writes editable HTML, structured content and the vector speedup chart. Editing generated HTML directly is possible; rerunning the builder replaces it.
+
+Create the clean ZIP with:
+
+~~~sh
+python scripts/package_submission.py --output submission/PokerDaddy_Submission_2026-12-13.zip
+~~~
+
+Use **--replace** only to rebuild that named archive. The packager verifies file hashes and writes a SHA-256 file and contents manifest beside the ZIP.
 
 ## Poker model and limits
 

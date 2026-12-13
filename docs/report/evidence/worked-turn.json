@@ -1,0 +1,77 @@
+{
+  "version": "0.1.0",
+  "build": {
+    "compiler": "15.2.0",
+    "openmp": 201511,
+    "release": true
+  },
+  "scenario": {
+    "hero": [
+      "As",
+      "Qs"
+    ],
+    "board": [
+      "Js",
+      "7d",
+      "2s",
+      "Ts"
+    ],
+    "opponents": 2,
+    "seed": "2026"
+  },
+  "mode": "serial",
+  "requested_workers": 1,
+  "actual_workers": 1,
+  "chunk_size": 0,
+  "trials_requested": 200000,
+  "trials_completed": 200000,
+  "counts": {
+    "wins": 197048,
+    "losses": 2952,
+    "ties": 0,
+    "split_counts": [
+      0,
+      197048,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "trial_index_sum": "19999900000",
+    "trial_index_xor": "0"
+  },
+  "probabilities": {
+    "win": 0.98524,
+    "tie": 0,
+    "loss": 0.01476
+  },
+  "equity": 0.98524,
+  "equity_interval": {
+    "low": 0.98220319269,
+    "high": 0.98827680731,
+    "confidence": 0.95,
+    "method": "Hoeffding"
+  },
+  "terminal": false,
+  "elapsed_ms": 62.1111,
+  "trials_per_second": 3220036.35421,
+  "made_hand": "Flush",
+  "workers": [
+    {
+      "id": 0,
+      "trials": 200000,
+      "loop_ms": 62.1057,
+      "barrier_wait_ms": 0
+    }
+  ],
+  "call_analysis": {
+    "pot_before_call": 80,
+    "amount_to_call": 20,
+    "break_even_equity": 0.2,
+    "expected_chip_value": 78.524
+  }
+}

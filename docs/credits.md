@@ -22,3 +22,9 @@ Original notice:
 - The user-supplied project vision and Parallel Processing Programming Project brief define scope and course requirements.
 
 The interface uses system fonts and suit characters. No images, icon libraries, frontend framework, or hand-evaluation package is bundled.
+
+## Development and report tools
+
+OpenAI Codex assisted with implementation, validation, documentation and report drafting. The team contribution roles are recorded in **TEAM.md**. The instructor requests the team’s own interpretation of comparisons, so the drafted findings need team review before submission.
+
+The report is generated with ReportLab and Pillow. Browser screenshots were captured from the running local app with Playwright; the images are not generated mockups. These tools are used for preparation and are not runtime dependencies of PokerDaddy.

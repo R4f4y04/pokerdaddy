@@ -1,0 +1,9 @@
+{
+  "compiler": "g++ (Rev8, Built by MSYS2 project) 15.2.0",
+  "cmake": "cmake version 4.2.0",
+  "python": "Python 3.13.7",
+  "node": "v22.20.0",
+  "release_flags": "-O3 -DNDEBUG",
+  "openmp_flags": "-fopenmp",
+  "cxx_standard": "C++17"
+}
