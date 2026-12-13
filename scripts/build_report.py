@@ -208,7 +208,7 @@ def build_content(summary, raw, metadata, cases, env):
             table(["Member", "Contribution"], [
                 ["Muhammad Rafay Akram\n2023491", "System backend, hand-analysis engine, and serial and parallel logic."],
                 ["Mohammad Musa Ali\n2023330", "Helped Rafay with the frontend; documentation, report preparation and reporting findings."],
-                ["Ahmad Talal\n2023668", "Contribution pending confirmation."],
+                ["Ahmad Talal\n2023668", "Manual testing of PokerDaddy and preparation of the project demo."],
             ], [1.8,3.2]),
             h("Credits and references"),
             p("The random generator uses the SplitMix64 transition and constants from Sebastiano Vigna’s public-domain implementation [1]. Its notice is reproduced in docs/credits.md. The evaluator and simulation integration are implemented in this project. OpenAI Codex assisted with development and report drafting."),
